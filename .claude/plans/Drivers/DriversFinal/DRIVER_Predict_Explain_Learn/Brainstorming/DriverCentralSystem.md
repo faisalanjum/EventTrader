@@ -166,7 +166,7 @@ Apply `request_link` to each Predictor or Learner item independently. With `fals
 - Whether a fact-type question should name the topic. Each way was tested once.
 - The "guidance taken back" question.
 - The right cut-off for each kind of source.
-- The cause and offset check: one small test (16 new 10-Q passages, 313 pairs) found every real link with the Decider and Sonnet (Haiku missed 1). Wrong yeses out of 240: Decider 5, Haiku 2, Sonnet 0. Too small to pick the checker's model.
+- The cause and offset check: one small test (16 new 10-Q passages, 313 pairs) found every real link with the Decider and Sonnet (Haiku missed 1). Wrong yeses out of 240: Decider 5, Haiku 2, Sonnet 0. Use Sonnet for now. Not tested yet: let the Decider answer and send only its unsure scores to Sonnet.
 
 ## 8. Where DRIVER_RULES.md still says something else
 
