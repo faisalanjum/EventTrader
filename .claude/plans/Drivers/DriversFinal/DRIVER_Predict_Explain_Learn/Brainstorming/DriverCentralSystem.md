@@ -8,7 +8,7 @@ This file says when the DCS acts. DRIVER_RULES.md says how a fact is checked and
 
 Include this instruction in the Predictor, Learner and Curator prompts.
 
-**Start with the facts you used or flagged. Send one request with a flat list, one item per selected fact.** With each call, the Predictor saves citations only for facts it used. Any workflow may flag missed facts. The Predictor writes why it made the call. The Learner writes its own explanation when reviewing a call or price move. Keep your calculations and conclusions in your own explanation.
+**Start with the facts you used or flagged. Send one request with a flat list, one item per selected fact.** For each fact it used, the Predictor saves the fact ID or the source, exact locations and fact statement with the call. Any workflow may also flag facts it already noticed during its own work. The Predictor writes why it made the call. The Learner writes its own explanation when reviewing a call or price move. Keep your calculations and conclusions in your own explanation.
 
 - Start with no IDs selected. Add a supplied DriverUpdate ID only when its saved statement itself supports the whole selected fact for the right subject and period. If you used two saved facts, cite each in its own item.
 - Otherwise, give the source ID, exact supporting locations and a short statement of the fact. For a filing or amendment, use its own SEC filing ID (accession number). The DCS may create a Driver from your item only if your statement and evidence identify one specific fact. Repeat the reference on each item. Cite all necessary passages or cells, including the row label, column heading, units, footnote or question and confirming answer where needed. Preserve attribution, timing, conditions, negation and uncertainty. Omit unsupported items. Zero items is valid.
@@ -113,7 +113,7 @@ The DCS does these steps once for each company the source is linked to in our da
 
 ## 4. What the DCS does with a workflow's request
 
-The request is kept exactly as sent. A copy in the workflow’s own saved output is enough. The DCS handles each item once: an item is never sent again, reworded or rechecked later. After a crash, the DCS resumes only items it knows it never started. It leaves alone any item that was attempted or held, or whose status is unclear.
+Keep the request exactly as sent before processing its first item. A copy in the workflow’s own saved output is enough. The DCS handles each item once: an item is never sent again, reworded or rechecked later. After a crash, the DCS resumes only items it knows it never started. It leaves alone any item that was attempted or held, or whose status is unclear.
 
 **For each item citing a passage**
 
@@ -127,8 +127,8 @@ The request is kept exactly as sent. A copy in the workflow’s own saved output
 
 Apply `request_link` to each Predictor or Learner item independently. With `false`, save or reuse the verified fact and leave existing links in place. With `true`, link the item’s own fact: the cited ID, or the one fact saved or reused for this item. A companion gets a link only through its own item. A stopped item gets no link (DRIVER_RULES.md 1.16).
 
-- Link a fact to a call only through a citation the Predictor saved with that call. For a cited ID, check that the Predictor saw that exact ID. For cited text, check that the Predictor saw the exact passage in that source when it made the call.
-- For a requested Learner link, use EXPLAINED_BY for the affected company’s move on the trading day under review, or for the move the item names. The link stores the item’s reason, `stock_impact`, `weightage` and `confidence` (DRIVER_RULES.md A2.3). If the reason, `stock_impact`, company or day is missing or invalid, save the fact alone.
+- Link a fact to a call only through an item the Predictor saved with that call. For a cited ID, check that the Predictor saw that exact ID. For cited text, check that the Predictor saw the exact passage in that source when it made the call.
+- For a requested Learner link, use EXPLAINED_BY for the affected company’s move on the trading day under review, or for the move the item names. The link stores the item’s reason, `stock_impact`, `weightage` and `confidence` (DRIVER_RULES.md A2.3). If the reason, `stock_impact`, company or day is missing or invalid, save the fact alone. An invalid `weightage` or `confidence` is saved as blank.
 - Before saving a requested link, code checks that the fact and the call or price move both exist.
 
 ## 5. How "Ask" works today (tested idea, not final)
