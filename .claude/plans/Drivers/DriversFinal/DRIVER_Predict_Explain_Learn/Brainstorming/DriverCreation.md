@@ -19,7 +19,7 @@ To decide when and how Drivers and DriverUpdates are created and updated, and wh
 - **REUSE - Same Driver across series and another companies:** covered by rule 2.42 in DRIVER_RULES.md. After any of the ways below proposes a new Driver, it goes through further checks; if a matching Driver exists, we may simply reuse it.
 - **One call per source and company:** the Predictor makes at most one call on a source for each company, even if several of its triggers fire (see Way 2d). A story naming two companies gets one call per company. A field records that a source was already run, for that company, by the Predictor or the Learner. When the Learner runs after a call is TBD, a later concern.
 - **Predictor and Learner:** neither saves Drivers or DriverUpdates. Each may send the DCS a list of specific facts, and the DCS saves each one it can verify. Only the Learner may ask for EXPLAINED_BY links, the only trusted Driver-to-price attributions; the DCS saves them.
-- **Cause and offset links:** every way of creating Drivers may also create related DriverUpdates used for OFFSET_BY / CAUSED_BY links.
+- **Cause and offset links:** the DCS records source-stated business causes and offsets (DriverCentralSystem.md, section 3).
 
 **Historical replay and reading** (this is also a company's first setup)
 
