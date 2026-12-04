@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-11-24T03:47:35.329230-05:00",
+  "endpoint": "https://openrouter.ai/api/alpha/decisions",
+  "model_requested": "perplexity/pplx-decider-v1.3:free",
+  "model_returned": "perplexity/pplx-decider-v1.3-20261112",
+  "provider": "Perplexity",
+  "http_status": 200,
+  "prior_direct_request": "follow/PANW/160",
+  "source_pieces": [
+    160,
+    171
+  ],
+  "same_state_and_questions_direct_sha256": "b4cb83b46f59692a4ea0e6abaf8b1544d3110a2782d7f2b4730b227cac12a5ba",
+  "direct_choices": {
+    "4": "unrelated",
+    "6": "unrelated",
+    "7": "explains",
+    "8": "explains",
+    "10": "unrelated"
+  },
+  "openrouter_answers": {
+    "4": {
+      "type": "choice",
+      "choice": "unrelated",
+      "probabilities": {
+        "reports": 0.00787974448383436,
+        "explains": 0.015250763809907246,
+        "uncertain": 0.024859046623342495,
+        "unrelated": 0.9520104450829158
+      },
+      "confidence": 0.9360139267772211
+    },
+    "6": {
+      "type": "choice",
+      "choice": "unrelated",
+      "probabilities": {
+        "reports": 0.0010451018041464696,
+        "explains": 0.013384889381450915,
+        "uncertain": 0.03634502546789959,
+        "unrelated": 0.949224983346503
+      },
+      "confidence": 0.9322999777953372
+    },
+    "7": {
+      "type": "choice",
+      "choice": "explains",
+      "probabilities": {
+        "reports": 0.045966819138468694,
+        "explains": 0.7810481150866116,
+        "uncertain": 0.07615321612473334,
+        "unrelated": 0.09683184965018633
+      },
+      "confidence": 0.7080641534488156
+    },
+    "8": {
+      "type": "choice",
+      "choice": "explains",
+      "probabilities": {
+        "reports": 0.03711759715429802,
+        "explains": 0.9188792344266585,
+        "uncertain": 0.016719923863939928,
+        "unrelated": 0.027283244555103486
+      },
+      "confidence": 0.8918389792355447
+    },
+    "10": {
+      "type": "choice",
+      "choice": "unrelated",
+      "probabilities": {
+        "reports": 0.00010276908483128126,
+        "explains": 0.0004145140633535395,
+        "uncertain": 0.0003064964088992712,
+        "unrelated": 0.999176220442916
+      },
+      "confidence": 0.9989016272572213
+    }
+  },
+  "usage": {
+    "input_tokens": 1945,
+    "output_tokens": 5,
+    "cost": 0,
+    "is_byok": false,
+    "cost_details": {
+      "upstream_inference_cost": 0,
+      "upstream_inference_prompt_cost": 0,
+      "upstream_inference_completions_cost": 0
+    }
+  }
+}

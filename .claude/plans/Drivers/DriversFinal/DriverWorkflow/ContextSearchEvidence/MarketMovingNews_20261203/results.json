@@ -1,0 +1,907 @@
+{
+  "frozen": {
+    "name": "surprise_now",
+    "wording": "Would a trader reading this at publication learn something unexpected and consequential enough to reprice the named stock now? Assess the size relative to this business and what is still news after any reaction already described. Count an unexpected change in the economics or odds of a near-term outcome; routine reminders, repeated figures, and retrospective opinions alone are weak evidence.",
+    "cutoff": 0.35,
+    "checkpoint": "perplexity/pplx-decider-v1.3-20261112",
+    "locked": "2026-12-03T17:32:35.950950-05:00",
+    "test_sha": "666fd8ebd15ce6daa8b1f6cc6514d84dc9445ae54befaf39f89798bce633173a",
+    "dev_sha": "f7c19164ad44077655bb855e7c6bab215065aebc5c0fbf19fc3a638450f9f566",
+    "training": {
+      "baseline": {
+        "cutoff": 0.8,
+        "n": 166,
+        "tp": 66,
+        "fn": 26,
+        "fp": 37,
+        "tn": 37,
+        "correct": 103,
+        "bal": 0.6086956521739131,
+        "precision": 0.6407766990291263,
+        "recall": 0.717391304347826,
+        "specificity": 0.5
+      },
+      "timing": {
+        "cutoff": 0.55,
+        "n": 166,
+        "tp": 54,
+        "fn": 38,
+        "fp": 23,
+        "tn": 51,
+        "correct": 105,
+        "bal": 0.6380728554641598,
+        "precision": 0.7012987012987013,
+        "recall": 0.5869565217391305,
+        "specificity": 0.6891891891891891
+      },
+      "new_information": {
+        "cutoff": 0.45,
+        "n": 166,
+        "tp": 43,
+        "fn": 49,
+        "fp": 16,
+        "tn": 58,
+        "correct": 101,
+        "bal": 0.625587544065805,
+        "precision": 0.7288135593220338,
+        "recall": 0.4673913043478261,
+        "specificity": 0.7837837837837838
+      },
+      "remaining_risk": {
+        "cutoff": 0.15,
+        "n": 166,
+        "tp": 65,
+        "fn": 27,
+        "fp": 35,
+        "tn": 39,
+        "correct": 104,
+        "bal": 0.6167743830787309,
+        "precision": 0.65,
+        "recall": 0.7065217391304348,
+        "specificity": 0.527027027027027
+      },
+      "surprise_now": {
+        "cutoff": 0.35,
+        "n": 166,
+        "tp": 53,
+        "fn": 39,
+        "fp": 22,
+        "tn": 52,
+        "correct": 105,
+        "bal": 0.6393948296122209,
+        "precision": 0.7066666666666667,
+        "recall": 0.5760869565217391,
+        "specificity": 0.7027027027027027
+      },
+      "plain_target": {
+        "cutoff": 0.25,
+        "n": 166,
+        "tp": 77,
+        "fn": 15,
+        "fp": 49,
+        "tn": 25,
+        "correct": 102,
+        "bal": 0.5873971797884842,
+        "precision": 0.6111111111111112,
+        "recall": 0.8369565217391305,
+        "specificity": 0.33783783783783783
+      },
+      "evidence": {
+        "cutoff": 0.35,
+        "n": 166,
+        "tp": 55,
+        "fn": 37,
+        "fp": 26,
+        "tn": 48,
+        "correct": 103,
+        "bal": 0.6232373678025852,
+        "precision": 0.6790123456790124,
+        "recall": 0.5978260869565217,
+        "specificity": 0.6486486486486487
+      },
+      "newsdesk": {
+        "cutoff": 0.4,
+        "n": 166,
+        "tp": 56,
+        "fn": 36,
+        "fp": 27,
+        "tn": 47,
+        "correct": 103,
+        "bal": 0.6219153936545241,
+        "precision": 0.6746987951807228,
+        "recall": 0.6086956521739131,
+        "specificity": 0.6351351351351351
+      }
+    }
+  },
+  "prompts": {
+    "baseline": "Does this story contain potentially market-moving news about the tagged stock, or is it routine boilerplate? Answer yes for potentially market-moving news.",
+    "timing": "Reading this at publication, does it disclose a fresh, material development that could plausibly move the tagged stock sharply up or down relative to the S&P 500 after publication, within the next hour, session, or trading day? An earlier price move by itself does not qualify.",
+    "new_information": "Does the story itself break a concrete development large enough for this company to make a further stock move of roughly two percentage points versus the market plausible by the next hour, session end, or daily close? Judge what investors learn at publication. Newly disclosed surprises, decisions or binding terms count. A recap of known results, a routine investor notice or solicitation, and commentary on a move already reported usually add little.",
+    "remaining_risk": "Using only this news as it arrives, is there a concrete reason to expect unusually large price swings in this specific stock versus the market over the next hour, session or day? Consider a new surprise or still-unresolved repricing around a consequential event. Judge the size for this company and whether trading attention is still active. Routine promotion, a legal invitation to investors, or a long-term opinion with no immediate development is weak evidence.",
+    "surprise_now": "Would a trader reading this at publication learn something unexpected and consequential enough to reprice the named stock now? Assess the size relative to this business and what is still news after any reaction already described. Count an unexpected change in the economics or odds of a near-term outcome; routine reminders, repeated figures, and retrospective opinions alone are weak evidence.",
+    "plain_target": "Is there a concrete reason in this report for the tagged stock to move about two percentage points more than the S&P 500, up or down, after the report arrives and by the end of the next hour, trading session or day?",
+    "evidence": "The return window starts after this article reaches the feed. Does the story give a specific, current reason the named stock could still reprice sharply relative to the broad market today? Look for a surprise, a binding decision, or a meaningful uncertainty that changed for this company. Distinguish a new, large consequence from publicity about a familiar issue, and a catalyst still unfolding from an explanation of a move that already happened.",
+    "newsdesk": "Would a markets editor send an immediate price-sensitive alert for this stock on the strength of this article? Say yes when the news changes a reasonable investor's near-term expectations for this company enough to justify a substantial move in either direction. For a retrospective or advisory piece, identify a genuinely new development within it before flagging it."
+  },
+  "semantics": {
+    "request_model": "perplexity/pplx-decider-v1.3:free",
+    "returned_model": "perplexity/pplx-decider-v1.3-20261112",
+    "standing_watch_questions": {
+      "oil": {
+        "type": "noul",
+        "instructions": "Does this story report something new about oil price itself: a value, a change, a decision or an event?"
+      },
+      "fed": {
+        "type": "noul",
+        "instructions": "Does this story report something new about Fed rate itself: a value, a change, a decision or an event?"
+      }
+    }
+  },
+  "sets": {
+    "dev": {
+      "scores": {
+        "hour": {
+          "n": 100,
+          "tp": 34,
+          "fn": 16,
+          "fp": 13,
+          "tn": 37,
+          "correct": 71,
+          "bal": 0.71,
+          "precision": 0.723404255319149,
+          "recall": 0.68,
+          "specificity": 0.74,
+          "auc": 0.7164,
+          "recall_interval95": [
+            0.5418970258032244,
+            0.7924178381324746
+          ],
+          "precision_interval95": [
+            0.5824143625833024,
+            0.8306343669787376
+          ],
+          "unique_issuers": 90,
+          "company_days": 100,
+          "directions": {
+            "up": {
+              "n": 25,
+              "flagged": 18
+            },
+            "down": {
+              "n": 25,
+              "flagged": 16
+            },
+            "quiet": {
+              "n": 50,
+              "flagged": 13
+            }
+          },
+          "hours": {
+            "regular": 64,
+            "post": 8,
+            "pre": 28
+          },
+          "hard": 32,
+          "quiet_ever_crossed_2_2": 1,
+          "quiet_entirely_below_point_one_on_seen_closes": 1
+        },
+        "session": {
+          "n": 100,
+          "tp": 31,
+          "fn": 19,
+          "fp": 19,
+          "tn": 31,
+          "correct": 62,
+          "bal": 0.62,
+          "precision": 0.62,
+          "recall": 0.62,
+          "specificity": 0.62,
+          "auc": 0.6068,
+          "recall_interval95": [
+            0.4815044682285895,
+            0.7413721077285431
+          ],
+          "precision_interval95": [
+            0.4815044682285895,
+            0.7413721077285431
+          ],
+          "unique_issuers": 89,
+          "company_days": 100,
+          "directions": {
+            "up": {
+              "n": 25,
+              "flagged": 17
+            },
+            "down": {
+              "n": 25,
+              "flagged": 14
+            },
+            "quiet": {
+              "n": 50,
+              "flagged": 19
+            }
+          },
+          "hours": {
+            "regular": 74,
+            "pre": 17,
+            "post": 9
+          },
+          "hard": 29,
+          "quiet_ever_crossed_2_2": 8,
+          "quiet_entirely_below_point_one_on_seen_closes": 2
+        },
+        "day": {
+          "n": 100,
+          "tp": 27,
+          "fn": 23,
+          "fp": 19,
+          "tn": 31,
+          "correct": 58,
+          "bal": 0.5800000000000001,
+          "precision": 0.5869565217391305,
+          "recall": 0.54,
+          "specificity": 0.62,
+          "auc": 0.5788,
+          "recall_interval95": [
+            0.4039887129739265,
+            0.6703034790117844
+          ],
+          "precision_interval95": [
+            0.4433949767021645,
+            0.7171139686530077
+          ],
+          "unique_issuers": 87,
+          "company_days": 100,
+          "directions": {
+            "up": {
+              "n": 25,
+              "flagged": 17
+            },
+            "down": {
+              "n": 25,
+              "flagged": 10
+            },
+            "quiet": {
+              "n": 50,
+              "flagged": 19
+            }
+          },
+          "hours": {
+            "pre": 16,
+            "regular": 77,
+            "post": 7
+          },
+          "hard": 31,
+          "quiet_ever_crossed_2_2": 10,
+          "quiet_entirely_below_point_one_on_seen_closes": 2
+        },
+        "any": {
+          "n": 166,
+          "tp": 53,
+          "fn": 39,
+          "fp": 22,
+          "tn": 52,
+          "correct": 105,
+          "bal": 0.6393948296122209,
+          "precision": 0.7066666666666667,
+          "recall": 0.5760869565217391,
+          "specificity": 0.7027027027027027,
+          "auc": 0.6655405405405406,
+          "recall_interval95": [
+            0.4740544194400506,
+            0.6720201516632507
+          ],
+          "precision_interval95": [
+            0.5955955474096216,
+            0.7975985973952546
+          ],
+          "unique_issuers": 129,
+          "company_days": 162
+        }
+      },
+      "distinct": 207,
+      "balanced_unique": 207,
+      "providers": {
+        "Benzinga": 30,
+        "The Motley Fool": 40,
+        "Zacks Investment Research": 100,
+        "GlobeNewswire Inc.": 37
+      },
+      "min_time": "2025-01-03T08:58:42-05:00",
+      "max_time": "2026-11-24T22:00:01Z"
+    },
+    "test": {
+      "scores": {
+        "hour": {
+          "n": 20,
+          "tp": 2,
+          "fn": 8,
+          "fp": 1,
+          "tn": 9,
+          "correct": 11,
+          "bal": 0.55,
+          "precision": 0.6666666666666666,
+          "recall": 0.2,
+          "specificity": 0.9,
+          "auc": 0.65,
+          "recall_interval95": [
+            0.056682150937766844,
+            0.5098375308778678
+          ],
+          "precision_interval95": [
+            0.2076595988078242,
+            0.9385080559790691
+          ],
+          "unique_issuers": 20,
+          "company_days": 20,
+          "directions": {
+            "up": {
+              "n": 5,
+              "flagged": 1
+            },
+            "down": {
+              "n": 5,
+              "flagged": 1
+            },
+            "quiet": {
+              "n": 10,
+              "flagged": 1
+            }
+          },
+          "hours": {
+            "regular": 13,
+            "pre": 6,
+            "post": 1
+          },
+          "hard": 9,
+          "quiet_ever_crossed_2_2": 0,
+          "quiet_entirely_below_point_one_on_seen_closes": 0,
+          "second_prices": {
+            "available": 20,
+            "same": 19,
+            "different": 1,
+            "unavailable": 0,
+            "confirmed_performance": {
+              "n": 19,
+              "tp": 2,
+              "fn": 8,
+              "fp": 1,
+              "tn": 8,
+              "correct": 10,
+              "bal": 0.5444444444444444,
+              "precision": 0.6666666666666666,
+              "recall": 0.2,
+              "specificity": 0.8888888888888888
+            },
+            "different_ids": [
+              "991d75495c47cfdf605e7f10768ff5bef7a20a8b8100b7ac98fb0ec77e1d53b4"
+            ]
+          }
+        },
+        "session": {
+          "n": 20,
+          "tp": 4,
+          "fn": 6,
+          "fp": 1,
+          "tn": 9,
+          "correct": 13,
+          "bal": 0.65,
+          "precision": 0.8,
+          "recall": 0.4,
+          "specificity": 0.9,
+          "auc": 0.76,
+          "recall_interval95": [
+            0.16818032852640694,
+            0.6873262320788046
+          ],
+          "precision_interval95": [
+            0.375534627029995,
+            0.9637758917743693
+          ],
+          "unique_issuers": 20,
+          "company_days": 20,
+          "directions": {
+            "up": {
+              "n": 5,
+              "flagged": 2
+            },
+            "down": {
+              "n": 5,
+              "flagged": 2
+            },
+            "quiet": {
+              "n": 10,
+              "flagged": 1
+            }
+          },
+          "hours": {
+            "regular": 13,
+            "pre": 5,
+            "post": 2
+          },
+          "hard": 8,
+          "quiet_ever_crossed_2_2": 0,
+          "quiet_entirely_below_point_one_on_seen_closes": 1,
+          "second_prices": {
+            "available": 19,
+            "same": 18,
+            "different": 1,
+            "unavailable": 1,
+            "confirmed_performance": {
+              "n": 18,
+              "tp": 4,
+              "fn": 5,
+              "fp": 1,
+              "tn": 8,
+              "correct": 12,
+              "bal": 0.6666666666666666,
+              "precision": 0.8,
+              "recall": 0.4444444444444444,
+              "specificity": 0.8888888888888888
+            },
+            "different_ids": [
+              "991d75495c47cfdf605e7f10768ff5bef7a20a8b8100b7ac98fb0ec77e1d53b4"
+            ]
+          }
+        },
+        "day": {
+          "n": 20,
+          "tp": 2,
+          "fn": 8,
+          "fp": 2,
+          "tn": 8,
+          "correct": 10,
+          "bal": 0.5,
+          "precision": 0.5,
+          "recall": 0.2,
+          "specificity": 0.8,
+          "auc": 0.66,
+          "recall_interval95": [
+            0.056682150937766844,
+            0.5098375308778678
+          ],
+          "precision_interval95": [
+            0.15003898774401983,
+            0.8499610122559802
+          ],
+          "unique_issuers": 20,
+          "company_days": 20,
+          "directions": {
+            "up": {
+              "n": 5,
+              "flagged": 0
+            },
+            "down": {
+              "n": 5,
+              "flagged": 2
+            },
+            "quiet": {
+              "n": 10,
+              "flagged": 2
+            }
+          },
+          "hours": {
+            "post": 2,
+            "pre": 3,
+            "regular": 15
+          },
+          "hard": 8,
+          "quiet_ever_crossed_2_2": 0,
+          "quiet_entirely_below_point_one_on_seen_closes": 1,
+          "second_prices": {
+            "available": 19,
+            "same": 18,
+            "different": 1,
+            "unavailable": 1,
+            "confirmed_performance": {
+              "n": 18,
+              "tp": 2,
+              "fn": 7,
+              "fp": 2,
+              "tn": 7,
+              "correct": 9,
+              "bal": 0.5,
+              "precision": 0.5,
+              "recall": 0.2222222222222222,
+              "specificity": 0.7777777777777778
+            },
+            "different_ids": [
+              "991d75495c47cfdf605e7f10768ff5bef7a20a8b8100b7ac98fb0ec77e1d53b4"
+            ]
+          }
+        },
+        "any": {
+          "n": 208,
+          "tp": 29,
+          "fn": 44,
+          "fp": 37,
+          "tn": 98,
+          "correct": 127,
+          "bal": 0.5615930999492643,
+          "precision": 0.4393939393939394,
+          "recall": 0.3972602739726027,
+          "specificity": 0.725925925925926,
+          "auc": 0.6080162354134957,
+          "recall_interval95": [
+            0.2928670178308764,
+            0.5119258606701439
+          ],
+          "precision_interval95": [
+            0.32628120837648644,
+            0.5591736471184857
+          ],
+          "unique_issuers": 144,
+          "company_days": 162
+        }
+      },
+      "distinct": 225,
+      "balanced_unique": 47,
+      "providers": {
+        "The Motley Fool": 81,
+        "GlobeNewswire Inc.": 48,
+        "Zacks Investment Research": 96
+      },
+      "min_time": "2026-11-25T10:02:02Z",
+      "max_time": "2026-12-02T23:24:01Z",
+      "alone_flips": 3,
+      "headline_flips": 9,
+      "shared_tickers_train": 3,
+      "shared_balanced_titles": 0,
+      "shared_balanced_urls": 0,
+      "distinct_blind_issuers": 41,
+      "identical_session_day_balanced": 27,
+      "natural_three_distinct": 49
+    }
+  },
+  "two_price_providers_balanced_sensitivity": {
+    "panels": {
+      "hour": [
+        "2d371bab51df03adfe276853248e6bba0d6cb740aff770b0927dc92eb5684069",
+        "3b5fc2ba18a9186962c843b18413cfead49ed37f2c2d4d337ed4d8d3766e57e8",
+        "b4cab2846727eec61bdbb15280ff66bab2e2e632377081ac2a802e9bd462869d",
+        "90a9fe4898394848e5712b7488dc398736d5b7d250c4ac2a36180e34c7ac99a5",
+        "71d1b5c9204df9af70b37698cdf710dcc95a684b0e8ef087334aa8e423e73f60",
+        "65336fe756f9e49296af13f2905da9c4aa4677b3dfd461f3b9044e739f3a3959",
+        "0f7805871bc324510f20c47952713568a41a8148a7ec89f6a1a2ae30d0bf68b3",
+        "8ed52913a95b78f09950bcc19606e46a3cad26379d8babebd0ddcd1637beea23",
+        "f5d144ea7f9461824725a86098e5d8fa39579a61e441d0d1ebc67b96017b2997",
+        "43b7c231314ba6e45b4f521d5c5851354bd429b84bd2cf36731e2af79fe3ebb6",
+        "63a395c60e6b0e2e845362763a27f5e61742a709fb7264431923073c2ea4723c",
+        "578a15e5564b23eeefef1b4a9cbcc783d38b90b9dec2f1d5638eaa259a351455",
+        "7fc8bae31295b9873426c1bca739da62d33ecee44b0e4c232560c75d4e26e2d1",
+        "5e8f38eb65129eb6e5206d9d6c87c3cae2d90d3d4b031a67824c8202faa0ed60",
+        "34f3663cf0e73a68be89da3baa5ad9644a4121143d99fe966a62acbc12ec6e0f",
+        "ec0a4ff89c434ee120f338901225200cda7ae76b3df85c0c5ce17243495bc232",
+        "84f3df8f35f43142f584206ed54724d945ac1246d74968c5da9ee28c0d5f1979",
+        "47fadebd9c87b39d4fdc1da6e48344d7dda6cc2a1d5553e2b5bf264144ca0370",
+        "df1a6ffb98c8a2f03ea173f12dde32335216486278c25c9558e3c5cb99e5f7ae",
+        "db4bf3122615cc2bf9652daf7614d3832a651edd43dfe64918eece22344fc774"
+      ],
+      "session": [
+        "acccb55d35a7df6e5a4aac3f6b646b821f04ed3148af7a26f7c1b6067947c4e9",
+        "2d371bab51df03adfe276853248e6bba0d6cb740aff770b0927dc92eb5684069",
+        "02ad01ed4695e9ae255ca9c3d5171f2b0daf7369f4339b450ea53e6f4bda89df",
+        "503b32e2733c87323bb5b1de42f47964ed68fa03f834c0cc29e58bb87978e09c",
+        "8ed52913a95b78f09950bcc19606e46a3cad26379d8babebd0ddcd1637beea23",
+        "05dc2bd78838665284ac88e8526d08bbbfa1ede5abebaaf26d1c8cf9a64331e0",
+        "5109b79edfd0245689f2f0634ccbb146fd0fa2c1a2c1aec6dd4e53847bbd18dd",
+        "fa956dc03c293cd6b93a39858f711a37b051ca5d491917eae5f331a87f773f7a",
+        "2f2b57e39343680b2ddc41c76bbe21f06d7e04af4300201fc71b4cd9b1ea0949",
+        "34f3663cf0e73a68be89da3baa5ad9644a4121143d99fe966a62acbc12ec6e0f",
+        "58e94d686d51d3627a3298b4896326ed2601dc62ac98bd76f9f3c94ebb33fac0",
+        "c156fb2617c32ac9bd630a260328a25cba2765992e5af16859c7f1e1da6b466b",
+        "c43f493904c4182a8b5b83fd9727558b84551577703ef901a638863d235e01fe",
+        "1195789766213e7cb1ee6cb273cf65c103206860cdb5e80514a1fe0886a26b26",
+        "417e792fdec80a9e7e4427c3542a52c1e0e84833263346aa1633b1a8f42517c8",
+        "4524ff4d996e2cda52ec2aa48dda982c8ac3c8b1b709eb201a13b6eee705dfa0",
+        "fd411c4f8e6108e4e8202b7e485c86370889b54456357cf5d11d47c5eb4d49b2",
+        "75b8100d39e98c830fdaab84146c9317381ad847a9abe2131654b3fdc7ca8ec6",
+        "81acfd24de0dae26fb848958f92671f2925de40b4abf081d4e2b9a5e1b9f9b8c",
+        "e04a0d18a24969415c3c4be042a83aa1553546891341b499466eef99ceae0732"
+      ],
+      "day": [
+        "729dfdad2b445c13532327eacc464c3cf524e427de3f553078299be36574edb2",
+        "2d371bab51df03adfe276853248e6bba0d6cb740aff770b0927dc92eb5684069",
+        "98b3bb4bb0e6b2165d329b6bcb78de1a66604200742aeb74a13c0293ddbdc7fe",
+        "304be099e0056d1f4f924355f4d0e3d376c989aadb27eca18fec081487216c40",
+        "7a48309cbd234a1ef8b35c50d9775e411c35044fc9baf5eddfdf72f636140427",
+        "d53a34eaa20d6f4946ba24a7f1d34034b28d6346dd5dc4841f6f4d46177f8332",
+        "ad9a368712c72b75f741aad0583160d78c66d7866e684c64ba1ce5196a182844",
+        "888450ac16c21e5461ee3deeb80da3e34669922066626ce9c8718f6fda363034",
+        "2f2b57e39343680b2ddc41c76bbe21f06d7e04af4300201fc71b4cd9b1ea0949",
+        "58e94d686d51d3627a3298b4896326ed2601dc62ac98bd76f9f3c94ebb33fac0",
+        "c66373d51663d56d6d54795cb20c2fab982b62bfe7e706641ed31ade2d893e0d",
+        "34f3663cf0e73a68be89da3baa5ad9644a4121143d99fe966a62acbc12ec6e0f",
+        "9e76b1609077dd30c4b9c7cf4ba45977d8ad858af467576dc4d3dd744f4a9c53",
+        "4524ff4d996e2cda52ec2aa48dda982c8ac3c8b1b709eb201a13b6eee705dfa0",
+        "230fef6de9bf6afa34ec2e5dd47bc7820d308d6ed3e87e8bd646781f835f4336",
+        "c43f493904c4182a8b5b83fd9727558b84551577703ef901a638863d235e01fe",
+        "1195789766213e7cb1ee6cb273cf65c103206860cdb5e80514a1fe0886a26b26",
+        "6471c4862a85283f3dd87136349a6067b832148140646880f5181d87ba382b25",
+        "92d01a27006c9e5478cb0c1595e41c30c1d6145a15362ee13d7e15b6ba0cb0e1",
+        "e04a0d18a24969415c3c4be042a83aa1553546891341b499466eef99ceae0732"
+      ]
+    },
+    "extra": [
+      {
+        "id": "db4bf3122615cc2bf9652daf7614d3832a651edd43dfe64918eece22344fc774",
+        "ticker": "MNTN",
+        "title": "SHAREHOLDER ALERT: Bronstein Gewirtz & Grossman, LLC Announces Class Action Against MNTN, Inc. (NYSE: MNTN) \u2014 Investors Who Suffered Losses Are Encouraged to Contact the Firm",
+        "published": "2026-12-02T18:00:00Z",
+        "source_url": "https://www.globenewswire.com/news-release/2026/12/02/3414262/9788/en/shareholder-alert-bronstein-gewirtz-grossman-llc-announces-class-action-against-mntn-inc-nyse-mntn-investors-who-suffered-losses-are-encouraged-to-contact-the-firm.html",
+        "entry_ms": 1796234460000,
+        "ret": {
+          "hour": {
+            "y": "quiet",
+            "stock": -0.09460052503517113,
+            "spy": -0.10333999344322997,
+            "excess": 0.008739468408058837,
+            "bar": 1796237940000,
+            "end": 1796238000000,
+            "stock_exit": 5.28000020980835,
+            "spy_exit": 739.4650268554688
+          },
+          "session": {
+            "y": "middle",
+            "stock": -0.4730296925649857,
+            "spy": -0.18642920703355603,
+            "excess": -0.2866004855314297,
+            "bar": 1796245140000,
+            "end": 1796245200000,
+            "stock_exit": 5.260000228881836,
+            "spy_exit": 738.8499755859375
+          },
+          "day": {
+            "y": "middle",
+            "stock": -0.4730296925649857,
+            "spy": -0.18642920703355603,
+            "excess": -0.2866004855314297,
+            "bar": 1796245140000,
+            "end": 1796245200000,
+            "stock_exit": 5.260000228881836,
+            "spy_exit": 738.8499755859375
+          }
+        },
+        "massive": {
+          "hour": {
+            "initial": "quiet",
+            "category": "quiet",
+            "stock": -0.09460737937558861,
+            "spy": -0.10267079151075054,
+            "excess": 0.00806341213516193
+          }
+        },
+        "score": 0.3983943261742896
+      },
+      {
+        "id": "81acfd24de0dae26fb848958f92671f2925de40b4abf081d4e2b9a5e1b9f9b8c",
+        "ticker": "ERO",
+        "title": "Are Options Traders Betting on a Big Move in Ero Copper Stock?",
+        "published": "2026-11-25T16:04:00Z",
+        "source_url": "https://www.zacks.com/stock/news/3035383/are-options-traders-betting-on-a-big-move-in-ero-copper-stock?cid=CS-ZC-FT-tale_of_the_tape|options-3035383",
+        "entry_ms": 1795622760000,
+        "ret": {
+          "hour": {
+            "y": "middle",
+            "stock": 1.9711531848596753,
+            "spy": 0.629708400200002,
+            "excess": 1.3414447846596733,
+            "bar": 1795626180000,
+            "end": 1795626240000,
+            "stock_exit": 21.209999084472656,
+            "spy_exit": 703.1400146484375
+          },
+          "session": {
+            "y": "up",
+            "stock": 7.500006877459264,
+            "spy": 2.5789306155506564,
+            "excess": 4.921076261908608,
+            "bar": 1795640340000,
+            "end": 1795640400000,
+            "stock_exit": 22.360000610351562,
+            "spy_exit": 716.760009765625
+          },
+          "day": {
+            "y": "up",
+            "stock": 7.500006877459264,
+            "spy": 2.5789306155506564,
+            "excess": 4.921076261908608,
+            "bar": 1795640340000,
+            "end": 1795640400000,
+            "stock_exit": 22.360000610351562,
+            "spy_exit": 716.760009765625
+          }
+        },
+        "massive": {
+          "session": {
+            "initial": "up",
+            "category": "up",
+            "stock": 7.499999999999996,
+            "spy": 2.577496636803378,
+            "excess": 4.9225033631966175
+          }
+        },
+        "score": 0.15516358783448386
+      },
+      {
+        "id": "e04a0d18a24969415c3c4be042a83aa1553546891341b499466eef99ceae0732",
+        "ticker": "BXMT",
+        "title": "Blackstone Mortgage Trust: 3 Key Takeaways for Long-Term Investors",
+        "published": "2026-11-30T18:51:14Z",
+        "source_url": "https://www.fool.com/earnings/takeaways/2026/11/30/blackstone-mortgage-trust-3-key-takeaways-for-long-term-investors/?source=iedfolrf0000001",
+        "entry_ms": 1796064720000,
+        "ret": {
+          "hour": {
+            "y": "middle",
+            "stock": -0.4178279886841274,
+            "spy": -0.15938915623271432,
+            "excess": -0.2584388324514131,
+            "bar": 1796068200000,
+            "end": 1796068274000,
+            "stock_exit": 10.725000381469727,
+            "spy_exit": 732.9099731445312
+          },
+          "session": {
+            "y": "middle",
+            "stock": 0.0,
+            "spy": -0.27244986288126327,
+            "excess": 0.27244986288126327,
+            "bar": 1796072340000,
+            "end": 1796072400000,
+            "stock_exit": 10.770000457763672,
+            "spy_exit": 732.0800170898438
+          },
+          "day": {
+            "y": "middle",
+            "stock": 0.0,
+            "spy": -0.27244986288126327,
+            "excess": 0.27244986288126327,
+            "bar": 1796072340000,
+            "end": 1796072400000,
+            "stock_exit": 10.770000457763672,
+            "spy_exit": 732.0800170898438
+          }
+        },
+        "massive": {
+          "session": {
+            "initial": "quiet",
+            "category": "quiet",
+            "stock": 0.0,
+            "spy": -0.26700087183958443,
+            "excess": 0.26700087183958443
+          },
+          "day": {
+            "initial": "quiet",
+            "category": "quiet",
+            "stock": 0.0,
+            "spy": -0.26700087183958443,
+            "excess": 0.26700087183958443
+          }
+        },
+        "score": 0.7792153767694328
+      },
+      {
+        "id": "92d01a27006c9e5478cb0c1595e41c30c1d6145a15362ee13d7e15b6ba0cb0e1",
+        "ticker": "PLTR",
+        "title": "Here's Why Palantir Technologies Inc. (PLTR) is a Strong Growth Stock",
+        "published": "2026-11-25T13:45:03Z",
+        "source_url": "https://www.zacks.com/stock/news/3035169/here-s-why-palantir-technologies-inc-pltr-is-a-strong-growth-stock?cid=CS-ZC-FT-fundamental_analysis|zacks_education_growth_score-3035169",
+        "entry_ms": 1795614360000,
+        "ret": {
+          "hour": {
+            "y": "middle",
+            "stock": -0.8375040292273539,
+            "spy": -1.031224764535621,
+            "excess": 0.19372073530826706,
+            "bar": 1795617840000,
+            "end": 1795617903000,
+            "stock_exit": 152.13510131835938,
+            "spy_exit": 696.2750244140625
+          },
+          "session": {
+            "y": "middle",
+            "stock": 0.13035791760365179,
+            "spy": -0.5273396551364162,
+            "excess": 0.657697572740068,
+            "bar": 1795617240000,
+            "end": 1795617300000,
+            "stock_exit": 153.6199951171875,
+            "spy_exit": 699.8200073242188
+          },
+          "day": {
+            "y": "up",
+            "stock": 6.628859560611811,
+            "spy": 1.8805182103996954,
+            "excess": 4.748341350212115,
+            "bar": 1795640340000,
+            "end": 1795640400000,
+            "stock_exit": 163.58999633789062,
+            "spy_exit": 716.760009765625
+          }
+        },
+        "massive": {
+          "day": {
+            "initial": "up",
+            "category": "up",
+            "stock": 6.654934167644377,
+            "spy": 1.8790954188165454,
+            "excess": 4.775838748827832
+          }
+        },
+        "score": 0.12776162491518137
+      }
+    ],
+    "scores": {
+      "hour": {
+        "n": 20,
+        "tp": 2,
+        "fn": 8,
+        "fp": 2,
+        "tn": 8,
+        "correct": 10,
+        "bal": 0.5,
+        "precision": 0.5,
+        "recall": 0.2,
+        "specificity": 0.8
+      },
+      "session": {
+        "n": 20,
+        "tp": 4,
+        "fn": 6,
+        "fp": 2,
+        "tn": 8,
+        "correct": 12,
+        "bal": 0.6000000000000001,
+        "precision": 0.6666666666666666,
+        "recall": 0.4,
+        "specificity": 0.8
+      },
+      "day": {
+        "n": 20,
+        "tp": 2,
+        "fn": 8,
+        "fp": 3,
+        "tn": 7,
+        "correct": 9,
+        "bal": 0.44999999999999996,
+        "precision": 0.4,
+        "recall": 0.2,
+        "specificity": 0.7
+      }
+    }
+  },
+  "publisher_time_check": {
+    "statuses": {
+      "found": 36,
+      "HTTP 403": 11
+    },
+    "exact_same_minute": 13,
+    "timezone_aware": 13,
+    "date_only": 23,
+    "after_news_more_than_one_minute": 0
+  },
+  "bundling": {
+    "same_story_controls": 47,
+    "watch_answers": 94,
+    "extra_input_tokens_median": 87,
+    "changed_watch_answers_at_cutoff": {
+      "0.33": 0,
+      "0.5": 0
+    }
+  },
+  "inference": {
+    "requests": 2022,
+    "input_tokens": 789148,
+    "cost_usd_returned": 0,
+    "median_seconds": 0.178
+  },
+  "fresh_coverage": {
+    "feed_records": 3323,
+    "single_ticker": 1522,
+    "within_selected_hours": 984,
+    "one_or_more_horizons": 346,
+    "all_three": 208,
+    "chart_errors": 0
+  }
+}

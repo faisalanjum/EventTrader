@@ -10,7 +10,7 @@ Example: the story "Acme closes its Texas factory. Rival Beta may win its custom
 To-do now (owner, 2026-12-03). One at a time, in this order.
 1. News that is tagged to no company (macro, sector or other), from the news feed first (next feed: most likely Massive, same structure as Benzinga).
    - How to catch it: agreed (section 7).
-   - When it starts a call: who can get one is agreed (section 6). The repeat check is open and comes next: before any call, check how stale the fact is, like "Latest development or repeat" (CODEX section). The Decider is cheap, but one fact can start a call for every company watching it.
+   - When it starts a call: who can get one is agreed (section 6). The repeat check runs first (section 7c; two of four questions agreed). The Decider is cheap, but one fact can start a call for every company watching it.
 2. Research articles (found by the Learner outside the feed): same use as 1. Same structure as far as possible, no field that only Massive or Benzinga has, least new machinery. An article about one company must not put its Driver among the shared watches, or every later check wastes work.
 
 1. The story and its links [AGREED "for now"]
@@ -41,6 +41,7 @@ To-do now (owner, 2026-12-03). One at a time, in this order.
 
 - A fact about one company links to exactly one company (FOR_COMPANY), proven by the fact's own quote. The link never changes.
 - A shared fact, such as a Fed rate cut, has no company. It is saved once per source, not once per company.
+- A fact about named companies is never shared [AGREED 2026-12-03]. It gives one fact for each tracked company it is about: "Beta buys Acme" gives one for Acme and one for Beta. Each is saved only under the usual rules (sections 7 and 7b). Only a fact about no company, such as a Fed rate cut or the oil price, is shared. Why: saved with no company, a merger would match every other merger and its watch would be asked on every story (section 7). This replaces the reference line "Keep a genuinely shared fact, such as one acquisition, once, without FOR_COMPANY" (EXPLAINED_BY.md).
 - If the company is unclear or not tracked, the fact is set aside, not saved. It is never saved as shared, and no company is guessed for it.
 - Whose fact it is and whether it is saved are two questions. Whether it is saved: sections 7 and 7b.
 - Everything company-specific on a fact uses that company, never the story's links: ID, fiscal periods, slices, line-item link (MAPS_TO_CONCEPT), segment link (MAPS_TO_MEMBER), guidance, surprise pairing, history.
@@ -50,7 +51,7 @@ To-do now (owner, 2026-12-03). One at a time, in this order.
 4. Facts are read from these stories later [RULE 8.13, 8.14]
 
 Links go live first. Facts are read from these stories only after the second code list in section 10 is done and the reader passes a test on real stories with several companies. A wrong company on a fact is permanent.
-Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a watching company that is not tagged; a ticker added by a later edit; a headline that states the price move. Also: a watched Driver's fact about a second company that nobody watches (must be skipped, section 7).
+Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a watching company that is not tagged; a ticker added by a later edit; a headline that states the price move. Also: a watched Driver's fact about a second company that nobody watches (must be skipped, section 7). A deal between two tracked companies must give two facts, one per company (section 3). A Learner item that cites a two-company deal must name whose fact it means, or it is stopped.
 
 5. The watch [AGREED]
 
@@ -72,10 +73,11 @@ One rule for news, filings and transcripts.
 - When: the DCS saves a new DriverUpdate from a source that has just arrived (replay: at the source's public time). A DriverUpdate saved later from an old source, such as one a workflow lists, starts no call.
 - Who: every company with a watch that matches it (section 5). Example: any source reports a Fed rate cut; every company watching Fed decisions can get a call.
 - Nobody else: a company linked to the source gets no call unless it watches that DriverUpdate too. Being named in a story is no reason for a call.
-- Then: the repeat check decides whether the call goes out (open: To-do now, item 1). At most one call per company and source, counted separately for live and for each replay.
+- Then: the repeat check decides whether the call goes out (section 7c). At most one call per company and source, counted separately for live and for each replay.
 - It replaces only the watchlist trigger. The earnings trigger and the significant-move trigger stay.
 - Cost: one database lookup per saved DriverUpdate. Each call is one Predictor run, so a fact with many watchers starts many.
-- Open: who is called for a fact shared by a few named companies, such as a merger (section 8). Whether an edited version counts as a new source.
+- A fact about named companies, such as a merger, needs no rule of its own: it gives one fact per tracked company it is about (section 3), so its watchers are found the same way.
+- Open: whether an edited version counts as a new source.
 - Why: the trigger is written five ways, and the two design files look only at the company the source is linked to. So Bolt is missed when Acme's own filing reports the closure.
 
 7. News: which stories are checked, and what is read from them [AGREED]
@@ -87,7 +89,7 @@ Company-specific watch [AGREED, final: trust the feed's tags]:
 Shared watch, such as oil price or a Fed decision [AGREED 2026-12-03]:
 - Done: every feed story, with or without a tracked company, is asked the question once for each shared watch. A story with no tracked company is saved only on a yes, with no company link; otherwise it is dropped, as today.
 - Not used: a filter by channel, tag or ticker. Reason: each misses real stories, and the check is cheap (section 11). Add one only if the real daily count proves too high.
-- Open: the repeat check before a call (To-do now, item 1).
+- Before a call: the repeat check (section 7c).
 Watch read [AGREED 2026-12-03]:
 - A story with a yes is read once, whatever its company links. The DCS looks only for the Drivers that got a yes.
 - Saved: only DriverUpdates that match a watch (section 5), plus any DriverUpdate the rules require with it (a surprise needs the result it is about, DRIVER_RULES.md 4.14). Any watch counts, also one the tags did not select.
@@ -95,9 +97,10 @@ Watch read [AGREED 2026-12-03]:
 - Example: Bolt watches factory closures at Acme. One story says Acme and Beta each closed a factory. Acme's closure is saved. Beta's is saved only if some company watches closures at Beta.
 - Why: one saved closure would make closures a question on every later Beta filing (closures becomes known for Beta), and each saved DriverUpdate needs its own check before the call (DRIVER_RULES.md 8.2). Calls are the same either way: a fact nobody watches starts none.
 - A skipped fact is saved later only if a full read after a significant move finds it (below) or a workflow lists it (section 7b). Otherwise it stays unsaved. The owner accepted this loss (2026-12-03).
+- On a call that a story starts, the Predictor is shown the story's text [AGREED 2026-12-03]. It can then cite an unsaved fact by its place in the story (DriverCentralSystem.md, shared instruction).
 - Not done: also asking each linked company's whole list in a watch read. Reason: more reads before a live call, for coverage that depends on which stories happen to get a yes.
 Full read after a significant move [AGREED 2026-12-03]:
-- When a company's link on a story shows a significant move, the DCS reads the story in full for that company. Then the Predictor makes its call for that company (DriverCreation.md, Way 2a).
+- When a company's link on a story shows a significant move, the DCS reads the story in full for that company. Then the Predictor makes its call for that company (DriverCreation.md, Way 2a), unless the story only repeats (section 7c).
 - Only for the company that moved, not for every linked company.
 - A watch read does not count as the full read.
 - If that company already has a call on the story, the full read is still done and the call is reused (Way 2d).
@@ -112,11 +115,21 @@ Full read after a significant move [AGREED 2026-12-03]:
 - Replay, before the full-reading window: the quick check on a quiet filing or transcript asks the source company's watchlist and every watch about that company. A yes leads to a full read and the calls, as today. The gain is small: most such facts also arrive as news tagged with that company.
 - True for every source: a fact names its own company (section 3); a fact about another company is saved only under the rule above; who can get a call (section 6).
 
+7c. Repeat check [AGREED 2026-12-03: where it runs and what a repeat is. Open: what to do when it cannot be told, and the tools]
+
+- Where: the DCS checks each fact that matches a watch once, right after verifying it and before any company is called (section 6). Not inside each Predictor call. Example: 30 stories report one Fed cut and 300 companies watch Fed decisions. That is 30 checks and 300 calls, not up to 9,000 Predictor runs.
+- Only a fact that matches a watch is checked. A fact nobody watches starts no call.
+- A repeat: the same Driver, the same company (or both about no company), and the same event or the same number for the same period as a fact already saved, with nothing added. Only facts public before the new source count. A changed number or another event is new.
+- A repeat starts no call.
+- An earnings release is never a repeat: it always gets its call. A later source that repeats its numbers can start a call only through a watch, so this check covers it.
+- After a significant move, a story that only repeats what an earlier source reported gets no call of its own (owner, 2026-12-03: "There should be no wastage"). Example: Acme jumps at 10:00 and five stories in ten minutes say the same thing. Only the first gets the Predictor's call.
+- Open: what happens when new or repeat cannot be told; which tools decide. Codex's proposal and pilot: CODEX section, "Latest development or repeat".
+
 8. Still open, one line each [OPEN]
 
 - Sector, industry and market links for a MENTIONS story (the owner's question 3). Plan and Fable's pick: none. Each company link already holds those numbers, and a story's sectors can be found through its companies.
 - A story saved with no company link (section 7) has no price numbers. Owner's parked idea: link such a story to the S&P node.
-- Repeats (next topic): thirty stories about one Fed cut could each start a call for each watching company (DriverCreation.md open question 1). The same holds for a filing that restates a shared fact, or that repeats what a story reported an hour earlier. On a day with a significant daily move, every story linked to that company shows the move.
+- Repeat check: what happens when new or repeat cannot be told, and which tools decide (section 7c).
 - A story whose own text states the price move cannot be used to predict that move (rule 1.25). It can still be used to explain it.
 - Track record: one story can start calls for many companies. Show two counts: calls, and stories that started them.
 - Replay: history holds no stories with several companies, so replay and live see different news. Smallest option: no bulk download; note the date this coverage starts.
@@ -125,8 +138,6 @@ Full read after a significant move [AGREED 2026-12-03]:
 - Which price moves create a watch, and when it ends (to-do item 9). The Learner/Predictor file: only a big daily move; the watch ends when its last explanation is taken back. Our file: any explained move; no end.
 - DCS wording: a cause link whose two facts are found in two companies' full reads.
 - Research articles (DriverCreation.md open question 5).
-- A fact shared by a few named companies, such as a merger. Who is called: the reference rule (DRIVER_LearnerPredictor.md) calls only the watching companies the passage names, and nobody if the scope is unclear. Also: its watch has no company, so the watch check would ask it on every story, and every merger story in the feed would get a watch read.
-- Assumed, to confirm: on a call started by a news story, the Predictor is shown that story's text. It can then cite an unsaved fact by its place in the story (DriverCentralSystem.md, shared instruction).
 
 9. Exact changes to make at the end
 
@@ -146,8 +157,10 @@ DriverCreation.md
 - News bullet. Add: "Until the reader passes its test on such stories (DRIVER_RULES.md 8.13), a story linked to several companies gets links and price numbers only."
 - Way 2a. Add: "Skip the call when the source's own text states that move (DRIVER_RULES.md 1.25)." [needs section 8]
 - Way 2b [AGREED]. Replace "the DCS finds an update to one of the company's watchlisted Drivers" with "the DCS finds a DriverUpdate that matches an entry on the company's watchlist: same Driver, about the same company (or both shared)".
-- Way 2b [AGREED 2026-12-03, section 6; wording proposed]. Add: "The match counts whichever source the DriverUpdate came from, when that source has just arrived. A company linked to the source gets no call unless its own watchlist matches." A fact shared by a few named companies: open (section 8).
+- Way 2b [AGREED 2026-12-03, section 6; wording proposed]. Add: "The match counts whichever source the DriverUpdate came from, when that source has just arrived. A company linked to the source gets no call unless its own watchlist matches."
 - Replay [AGREED 2026-12-03; wording proposed]. After "quiet sources get only the watchlist check" add " (the source company's watchlist and every watchlist entry about that company)".
+- Who reads and who calls, the Predictor [AGREED 2026-12-03; wording proposed]. Add: "On a call started by a news story, the Predictor is shown the story's text."
+- Way 2d and open question 1 [AGREED 2026-12-03; exact wording when section 7c is complete]. A source that only repeats what an earlier source reported gets no call of its own, whichever trigger fired. An earnings release always gets its call.
 - Open question 4b [wording proposed]. Replace "so a Driver that isn't watchlisted isn't looked for in news" with "so a Driver that isn't watchlisted is looked for in news only after a significant move of the company".
 
 DriverCentralSystem.md
@@ -157,14 +170,17 @@ DriverCentralSystem.md
 - Section 3, after that [AGREED 2026-12-03; wording proposed]. Add: "A fact found while doing them for one company can be about another. It gets its own company (DRIVER_RULES.md 3.9). It is saved only if its Driver is already known for that company, or section 2 allows a new one. Saving it does not finish that company's own steps (8.14)."
 - Section 4, step 1 [AGREED 2026-12-03; wording proposed]. Replace "If the DCS has yet to process it under section 3, run section 3 first." with "If a read the source is already owed (DriverCreation.md, What the DCS reads) has not happened yet, do it first. An item never starts a new read of the rest of its source."
 - Section 6, "After saving" [AGREED 2026-12-03; wording proposed]. Replace "the DCS starts the Predictor when a Driver on the company's watchlist gets a new fact" with "when the DCS saves a new fact from a source that has just arrived, every company whose watchlist entry matches it can get a call, after the repeat check (open)".
-- Section 6, "Shared facts". Replace the line with: "Shared facts. Saved once per source, with no company (DRIVER_RULES.md 3.9). News about them reaches the DCS through the shared-watch check (DriverCreation.md, News)."
+- Section 6, "Shared facts" [AGREED 2026-12-03; wording proposed]. Replace the line with: "Shared facts. A shared fact is about no company, such as a Fed rate cut. It is saved once per source, with no company (DRIVER_RULES.md 3.9). A fact about named companies is not shared: it gives one fact for each tracked company it is about. News about shared facts reaches the DCS through the shared-watch check (DriverCreation.md, News)."
 - Section 6, "Which sources" [AGREED 2026-12-03; wording proposed]. News is decided (section 3). Keep the line for old history only.
+- Section 6, "Repeats" [exact wording when section 7c is complete].
+- Shared instruction for workflow prompts [wording proposed]. After "a short statement of the fact" add: "The statement names the one company the fact is about (none for a fact about no company)." Reason: a deal gives one fact per company, and an item that fits two facts is stopped (section 4, step 3).
 - Section 8 [AGREED 2026-12-03; wording proposed]. Add three lines. "9.5: it keeps feed stories with no tracked ticker skipped. Here such a story is saved when a shared watch says yes." "3.9: its sentence on a source with no unique owner applies to Reports and Transcripts only." "8.16 and 2.33: they update known Drivers from every relevant new source. Here a news story is read only for watched Drivers, or in full for a company after its significant move."
 
 Lines in files not edited here (hand to the owner at the end) [AGREED 2026-12-03]
 - "Feed stories with no tracked ticker stay skipped": DRIVER_RULES.md 9.5; EXPLAINED_BY.md 6.2 and its closing table; to-do item 5; NewsMultipleSymbols.md (table, research exception, "Not in this change"). Section 7 changes that: such a story is saved after a yes from the shared-watch check. Its record is the one 6.2 already defines: a story with no company link.
 - "Relevant new sources update known Drivers, whether or not prices moved": DRIVER_RULES.md 8.16 and 2.33; EXPLAINED_BY.md section 1. For news, section 7 reads a story only for watched Drivers, or in full for a company after its significant move.
-- "Separate publications may each qualify even when they repeat the same claim" (DRIVER_LearnerPredictor.md, Predictor). Changes only if the repeat check says so.
+- "Separate publications may each qualify even when they repeat the same claim" (DRIVER_LearnerPredictor.md, Predictor). Section 7c changes that: a repeat starts no call.
+- "Keep a genuinely shared fact, such as one acquisition, once, without FOR_COMPANY", and the two table rows on a shared deal (EXPLAINED_BY.md, examples table and 6.1 table); "An event limited to particular companies triggers only matching watchers the passage identifies as parties" (DRIVER_LearnerPredictor.md, Shared update). Section 3 changes that: a fact about named companies gives one fact per tracked company it is about. It also answers to-do 1.4.
 
 DRIVER_RULES.md (only on the owner's word)
 - Rule 3.9. Start the sentence "After a successful check finds no unique owner, ..." with "For a Report or Transcript,".
@@ -230,9 +246,13 @@ Put this [rule](../References/DRIVER_LearnerPredictor.md#predictor) under [Drive
 
 **DCS → Feed news.** Check all flagged watches in one pass per story, even with no company link. Save each distinct verified fact matching a flagged watch’s Driver and subject, plus any required companion facts. We accept missing some useful facts about other companies to avoid saving their recaps or adding new topics to their filing checks. If a linked company’s return qualifies, complete that company’s full read of the story regardless of the watch result. Reuse completed checks and saved facts.
 
-**Latest development or repeat.** The DCS checks freshness automatically only when a verified fact matches an active watch and could trigger a prediction. One lookup returns earlier reports public before the decision, newest first, across the Driver and any Drivers connected by active `SAME_AS` links. Match the same event or measure for the same subject and scope (e.g., total revenue for the same fiscal quarter).
+**Latest development or repeat.** Every process that checks freshness uses this one shared check.
+
+For watchlist predictions, the DCS runs it automatically only when a verified fact matches an active watch and could trigger a call. One lookup returns earlier reports public before the decision, newest first, across the Driver and any Drivers connected by active `SAME_AS` links. Match the same event or measure for the same subject and scope (e.g., total revenue for the same fiscal quarter).
 
 Use the verified quote and history first. If wording needs interpretation, ask Decider “New, repeat or unclear?” Ask Qwen only if Decider cannot interpret a clue about when this event happened or first became public. A missing or uncertain match, or the publication time alone, cannot establish freshness. If still unclear, keep the fact and skip the watchlist prediction.
+
+Whether to ask Decider a follow-up on doubtful answers and which score cutoffs to use for Qwen are TBD. The pilot flagged 3 of 4 cases marked for review and one unnecessary case. It stopped before Qwen ran. [21-case pilot](../../DriverWorkflow/ContextSearchEvidence/NewsFreshnessPilot_20261203.md)
 
 The Predictor or Learner can reuse the history or search for an original source public before the cutoff to clarify timing. If only the date is verified, leave the exact time unknown.
 
@@ -242,6 +262,9 @@ The Predictor or Learner can reuse the history or search for an original source 
 
 1. **Feed news first (likely Massive).** Measure missed or late events, full reads and Predictor calls before adding any channel, tag or keyword filter. [Benzinga inventory](../../../../Extractions/news_reference.md)
 2. **Outside research next.** Reuse the same News record and fact links. Keep the real publisher, distinguish external research from feed delivery and allow provider-only fields to be empty. An untagged research article can contain both shared and company-specific facts. If the Learner ties Acme’s verified factory closure to Bolt’s qualifying move, Bolt watches closures at Acme. Checking that watch on a later feed story requires an Acme or Bolt tag.
+3. **Future predictions.** Could the existing Decider check distinguish potentially market-moving news from boilerplate with one extra question per incoming feed story?
+   As a potential live trigger, it caught 2/10 hourly, 4/10 session and 2/10 daily movers in the [blind test](../../DriverWorkflow/ContextSearchEvidence/MarketMovingNews_20261203/README.md).
+   With or without a watch match, this proposed trigger can start a prediction only on a verified, fresh fact. Other triggers decide independently. [The pilot blocked 15 of 16 repeats and all 5 separate quiet alerts](../../DriverWorkflow/ContextSearchEvidence/MarketMovingNews_20261203/freshness.md).
 
 **First feed check.** The Fed announced a rate hold on May 7, 2025 at 2:00 p.m. EDT. None of the 21 saved stories from 1:30 to 2:30 p.m. EDT mentioned the Fed or FOMC in its headline, teaser or body. Massive lists tickers, channels and tags as optional. Its news endpoint returned HTTP 403 for our key on December 3, 2026, so raw coverage and delivery time remain unverified. [Fed announcement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm) · [Massive news fields](https://massive.com/docs/rest/partners/benzinga/news)
 
