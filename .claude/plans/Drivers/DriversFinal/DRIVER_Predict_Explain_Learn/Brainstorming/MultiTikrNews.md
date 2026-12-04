@@ -250,9 +250,15 @@ Put this [rule](../References/DRIVER_LearnerPredictor.md#predictor) under [Drive
 
 For watchlist predictions, the DCS runs it automatically only when a verified fact matches an active watch and could trigger a call. One lookup returns earlier reports public before the decision, newest first, across the Driver and any Drivers connected by active `SAME_AS` links. Match the same event or measure for the same subject and scope (e.g., total revenue for the same fiscal quarter).
 
-Use the verified quote and history first. If wording needs interpretation, ask Decider “New, repeat or unclear?” Ask Qwen only if Decider cannot interpret a clue about when this event happened or first became public. A missing or uncertain match, or the publication time alone, cannot establish freshness. If still unclear, keep the fact and skip the watchlist prediction.
+**Watchlist prediction.** Decider checks the verified fact, its source and earlier reports once for all watchers.
 
-Whether to ask Decider a follow-up on doubtful answers and which score cutoffs to use for Qwen are TBD. The pilot flagged 3 of 4 cases marked for review and one unnecessary case. It stopped before Qwen ran. [21-case pilot](../../DriverWorkflow/ContextSearchEvidence/NewsFreshnessPilot_20261203.md)
+- `new` → Allow the call.
+- `repeat` → Ask Haiku 5.5 to confirm.
+- `unclear` → Ask Decider once whether the evidence gives a specific clue this fact was already public. At 0.50 or above, ask Sonnet 5.5 to confirm. Otherwise allow the call. [Timing pilot](../../DriverWorkflow/ContextSearchEvidence/NewsFreshnessPilot_20261203.md) · [10-case test](../../DriverWorkflow/ContextSearchEvidence/NewsRepeatSonnetPilot_20261203.md)
+
+Skip only if the checker names and quotes an earlier report or the current source proving this exact fact was already public for the same event or reporting period, with no new detail. An earlier plan alone cannot prove the action happened. Otherwise allow the call. [50-headline test](../../DriverWorkflow/ContextSearchEvidence/NewsFreshness50Headlines_20261203.md)
+
+Haiku reduced wrong skips from 2 to 1 among 300 genuine alerts. The rule stopped 47 of 60 repeats. No case reached Sonnet. Validate the 0.50 cutoff on saved DriverUpdates before release. [360-case test](../../DriverWorkflow/ContextSearchEvidence/NewsRepeat360_20261203.md)
 
 The Predictor or Learner can reuse the history or search for an original source public before the cutoff to clarify timing. If only the date is verified, leave the exact time unknown.
 
