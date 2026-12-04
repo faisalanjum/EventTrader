@@ -248,7 +248,7 @@ Put this [rule](../References/DRIVER_LearnerPredictor.md#predictor) under [Drive
 
 **Latest development or repeat.** Every process that checks freshness uses this one shared check.
 
-For watchlist predictions, the DCS runs it automatically only when a verified fact matches an active watch and could trigger a call. One lookup returns earlier reports public before the decision, newest first, across the Driver and any Drivers connected by active `SAME_AS` links. Match the same event or measure for the same subject and scope (e.g., total revenue for the same fiscal quarter).
+For watchlist predictions, the DCS runs it automatically only when a verified fact matches an active watch and could trigger a call. One on-demand database query (no AI) returns candidate facts and their source quotes for the same subject and Driver, including active `SAME_AS` equivalents. Use only facts public before the decision, newest first. Match the same event or measure for the same subject and scope (e.g., total revenue for the same fiscal quarter).
 
 **Watchlist prediction.** Decider checks the verified fact, its source and earlier reports once for all watchers.
 
@@ -262,7 +262,7 @@ Haiku reduced wrong skips from 2 to 1 among 300 genuine alerts. The rule stopped
 
 The Predictor or Learner can reuse the history or search for an original source public before the cutoff to clarify timing. If only the date is verified, leave the exact time unknown.
 
-**Test status.** The lookup was tested on three DocuSign forecasts from the old guidance system (repeat, revision, no earlier match). In nine cases with no earlier report, the extra timing question never changed whether to call the Predictor. Define and test matching, how far back to look and what counts as fresh on real `DriverUpdate` records for all five types.
+**Test status.** The lookup was tested on three DocuSign forecasts from the old guidance system (repeat, revision, no earlier match). In nine cases with no earlier report, the extra timing question never changed whether to call the Predictor. Define and test matching, how far back to look and what counts as fresh on real `DriverUpdate` records for all five types. Test the lookup separately. Count relevant earlier facts missed and unrelated facts returned.
 
 **Immediate to-dos**
 
