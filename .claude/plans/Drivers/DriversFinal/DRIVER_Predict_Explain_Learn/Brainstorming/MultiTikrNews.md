@@ -25,9 +25,9 @@ Example: the story "Acme closes its Texas factory. Rival Beta may win its custom
 
 A. Rules
 
-A1. Saving and linking a feed story [AGREED "for now"; final yes: B12]
+A1. Saving and linking a feed story [AGREED 2026-12-06]
 
-- Save each feed story once, with the feed's full ticker list. A research article is not a feed story (A6, A10).
+- Save a new feed story once if it has a tracked ticker or a watch says yes (A5, A9). Keep the feed's full ticker list and link the story to each tracked company the feed tagged. A research article is not a feed story (A6, A10).
 - Count the distinct tickers on that list, tracked or not. A fund ticker such as SPY counts.
 
 | Tickers on a feed story | Links from the story |
@@ -36,7 +36,7 @@ A1. Saving and linking a feed story [AGREED "for now"; final yes: B12]
 | 2 or more, at least 1 tracked | MENTIONS to each tracked company (sector, industry and market links: B2) |
 | none tracked | saved only on a yes from the watch check (A5), with no company link |
 
-- Each company link holds that company's 12 price numbers, measured as today: stock, sector, industry and market, each hourly, session and daily.
+- Each company link holds up to 12 price numbers for that company, measured as today: stock, sector, industry and market, each hourly, session and daily. The daily one runs from close to close, so it can include a move from before the story.
 - A missing number stays missing. It never replaces a good number and never blocks or removes a link.
 - A feed story that is not saved leaves one permanent line: its ID, time, headline, tickers and the Decider's answers.
 
@@ -201,7 +201,7 @@ B. Open [OPEN]
 9. Which price moves create a watch, and when a watch ends (to-do item 9). DRIVER_LearnerPredictor.md: only a qualifying daily move; the watch ends when its last explanation is taken back. DriverCreation.md: any explained move; no end.
 10. A cause link whose two facts are found in two companies' full reads.
 11. Write the watch and match rule in one file only and point to it from the other (Codex: DriverCentralSystem.md, After saving).
-12. Final yes on A1. Cost: up to 24 price reads per link; the daily count of such stories is unknown.
+12. A1's cost (final yes on A1: 2026-12-06): up to 24 price look-ups per link (12 numbers, each from a start and an end price); 5 links can need 120. One look-up can contact the provider several times when a price is missing. The daily count of such stories is unknown until a provider key works. When links go live (D, Order), measure the real requests and the delay. No cap for now.
 13. Macro and sector news [AGREED 2026-12-06]. Nothing new is built: a story about no company follows A1, A5 to A8 and D2.
    - Why nothing is needed: the live stream already sends such stories; the rule book already covers facts about no company (DRIVER_RULES.md A2.8, 3.41).
    - Not built: a macro node (B3 stays parked; no rule would read its numbers), a separate fetch by topic, a download of old macro news.
@@ -257,7 +257,7 @@ Files not edited here: lines to hand to the owner
 D. Build before switch-on
 
 Order [RULE 8.13]: links go live first. Facts are read from stories linked to several companies only after D3 is built and the reader passes a test on real such stories. A wrong company on a fact is permanent.
-Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a deal between two tracked companies (two facts); a watching company that is not tagged; a watched Driver's fact about a second company that nobody watches (skipped); a ticker added by a later edit; a headline that states the price move; a Learner item that cites a two-company deal without naming whose fact it means (stopped).
+Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a deal between two tracked companies (two facts); a watching company that is not tagged; a watched Driver's fact about a second company that nobody watches (skipped); a ticker added by a later edit; a headline that states the price move; a Learner item that cites a two-company deal without naming whose fact it means (stopped); the number of company links (two tracked companies: 2; two tickers, one tracked: 1); a story with no tracked ticker, both outcomes (a watch yes: saved with no company link; no yes: only the one-line record).
 
 D1. Before links go live
 - Stop dropping stories with 2 or more tickers (config/feature_flags.py:105, REJECT_MULTIPLE_SYMBOLS).
@@ -279,7 +279,7 @@ D2. Before the watch check covers stories with no tracked company
 D3. Before facts are read from stories linked to several companies
 - Put the fact's company in the fact ID. Today: du:{source}:{driver}:{scope} (driver_reference/core/driver_ids.py:298).
 - Take the fiscal calendar from the fact's company. Today: from the source's company (driver_reference/core/driver_write_cli.py:420).
-- Let the fact writer accept a source with several companies. Today it sets such a source aside (driver_write_cli.py:423).
+- Let the fact writer read a news story as a source, with no company, one or several (also needed for D2 and D5). Today it reads filings only (driver_reference/core/driver_neo4j_adapter.py:1) and sets aside any source without exactly one company (driver_write_cli.py:423).
 - Done marks: one per company for a full read; one per story and Driver for a watch read, which never marks the story as fully read (DRIVER_RULES.md 8.14).
 - Two equal deals in one story stay two facts: where each stands in the text is part of its ID.
 - Lookups: before saving, whether the fact matches a watch (watch read) or its Driver is known for its company (full read); after saving a fact from a source that has just arrived, which companies watch it (A7).
@@ -302,7 +302,7 @@ D5. Before the Learner saves a research article (A10)
 - Open: who fetches the page and its date. It belongs with the to-do on who does the web search.
 - Tests: the Learner saves story N and the feed later delivers N, giving one record; an address with no story number, giving two copies; on delivery, a fact the Learner did not list can still start a call; Massive's benzinga_id equals the number in the address, on real data.
 
-Not affected: prices by date, filings, transcripts, tagged filing data, old guidance, readers that follow INFLUENCES. 144 filings already link to two companies.
+Not affected by these builds: single-ticker stories keep their link and their return formulas; filings and transcripts are saved, linked and priced as today; prices by date; tagged filing data; old guidance. 144 filings already link to two companies. Searches across all news must follow MENTIONS too (D1). The watch, call and repeat rules (A4 to A8) apply to feed stories, filings and transcripts, not to a research article (A10).
 
 E. Evidence (measured; record in brackets)
 
