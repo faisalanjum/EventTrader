@@ -311,14 +311,14 @@ E. Evidence (measured; record in brackets)
 
 ### CODEX
 
-**Watchlist rule.** Use only watches already active at the live or replay cutoff, derived from `EXPLAINED_BY` links on each company’s qualifying daily moves. From any source, call each matching company only for a fresh, verified development (see **Latest development or repeat**).
+**Watchlist rule.** Use only watches already active at the live or replay cutoff, derived from `EXPLAINED_BY` links on each company’s qualifying daily moves. For a verified match from any source, use **Latest development or repeat** to decide whether to call each watching company.
 
 - **Company-specific fact.** Match the verified fact to the earlier fact by Driver and subject (whose fact it is).
 - **Shared fact.** Match watches based on genuinely shared facts for the same Driver. Market-wide events reach all matching watchers. Limited events reach only matching watchers identified as parties in the cited passage. If scope is unclear, save the fact without a watchlist call.
 
 Put this [rule](../References/DRIVER_LearnerPredictor.md#predictor) under [Driver Central System (DCS) → After saving](DriverCentralSystem.md#6-not-decided-yet). Reference it from [DriverCreation → Terms and Way 2b](DriverCreation.md). Include the fact’s company in both watchlist definitions (none for a shared fact).
 
-**DriverCreation → Feed news.** Use Decider’s tested question (Fable section 7) with the saved Driver name. Ask once per distinct active shared Driver on every feed story. Check a company-specific watch only when the feed tags the company to alert or the company the watch is about. Keep every new story with a tracked ticker. With none tracked, keep it only on a shared-watch yes.
+**DriverCreation → Feed news.** Use Decider’s tested question (Fable section A5) with the saved Driver name. Ask once per distinct active shared Driver on every feed story. Check a company-specific watch only when the feed tags the company to alert or the company the watch is about. Keep every new story with a tracked ticker. With none tracked, keep it only on a shared-watch yes.
 
 **DCS → Feed news.** Check all flagged watches in one pass per story, even with no company link. Save each distinct verified fact matching a flagged watch’s Driver and subject, plus any required companion facts. We accept missing some useful facts about other companies to avoid saving their recaps or adding new topics to their filing checks. If a linked company’s return qualifies, complete that company’s full read of the story regardless of the watch result. Reuse completed checks and saved facts.
 
@@ -343,7 +343,10 @@ The Predictor or Learner can reuse the history or search for an original source 
 **Immediate to-dos**
 
 1. **Feed news first (likely Massive).** Measure missed or late events, full reads and Predictor calls before adding any channel, tag or keyword filter. [Benzinga inventory](../../../../Extractions/news_reference.md)
-2. **Outside research next.** Reuse the same News record and fact links. Keep the real publisher, distinguish external research from feed delivery and allow provider-only fields to be empty. An untagged research article can contain both shared and company-specific facts. If the Learner ties Acme’s verified factory closure to Bolt’s qualifying move, Bolt watches closures at Acme. Checking that watch on a later feed story requires an Acme or Bolt tag.
+2. **Outside research next.** Reuse the News record and fact links. Saving a research article adds no direct link from that article to a company. Keep the real publisher, distinguish external research from feed delivery and allow provider-only fields to be empty. As in feed news, `FOR_COMPANY` links each company-specific fact to its verified subject and is absent for shared facts. If the Learner ties Acme’s verified factory closure to Bolt’s qualifying move, Bolt watches closures at Acme. Checking that watch on a later feed story requires an Acme or Bolt tag.
+
+   **Open for replay (B14).** Can later predictions in the same replay use a watch learned from an article the Learner finds on today’s web through Perplexity or another search service? Test the facts and figures against the original sources and verify that the cited versions were public before each replayed review. A new watch starts when that replay saves its explanation.
+
 3. **Future predictions.** Could the existing Decider check distinguish potentially market-moving news from boilerplate with one extra question per incoming feed story?
    As a potential live trigger, it caught 2/10 hourly, 4/10 session and 2/10 daily movers in the [blind test](../../DriverWorkflow/ContextSearchEvidence/MarketMovingNews_20261203/README.md).
    With or without a watch match, this proposed trigger can start a prediction only on a verified, fresh fact. Other triggers decide independently. [The pilot blocked 15 of 16 repeats and all 5 separate quiet alerts](../../DriverWorkflow/ContextSearchEvidence/MarketMovingNews_20261203/freshness.md).
