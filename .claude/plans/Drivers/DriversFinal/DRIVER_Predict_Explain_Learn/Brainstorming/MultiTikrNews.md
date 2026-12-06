@@ -33,7 +33,7 @@ A1. Saving and linking a feed story [AGREED 2026-12-06]
 | Tickers on a feed story | Links from the story |
 |---|---|
 | 1, tracked | INFLUENCES to that company, plus sector, industry and market links, as today |
-| 2 or more, at least 1 tracked | MENTIONS to each tracked company (sector, industry and market links: B2) |
+| 2 or more, at least 1 tracked | MENTIONS to each tracked company; no sector, industry or market links |
 | none tracked | saved only on a yes from the watch check (A5), with no company link |
 
 - Each company link holds up to 12 price numbers for that company, measured as today: stock, sector, industry and market, each hourly, session and daily. The daily one runs from close to close, so it can include a move from before the story.
@@ -71,6 +71,7 @@ A4. The watch [AGREED]
   Read: Bolt watches factory closures at Acme.
 - A fact matches a watch when it has the same Driver and is about the same company, or both are shared.
 - A watch counts only from the time its explanation was saved. Replay never uses a later one.
+- Only an active watch counts (B9).
 
 A5. The watch check on news [AGREED]
 
@@ -111,7 +112,7 @@ A7. Who can get a call [AGREED]
 One rule for news, filings and transcripts. It replaces only the watchlist trigger. The earnings trigger and the significant-move trigger stay.
 - When: the DCS saves a fact from a source that has just arrived. A fact saved later from an old source, such as one a workflow lists, starts no call.
 - Who: every company with a watch that matches the fact, linked to the source or not. A company gets a call only when one of its own triggers fires. Being named in a story is not a trigger.
-- Before any call: the repeat check (A8). Then at most one call per company and source, counted separately for live and for each replay.
+- Before any call: the repeat check (A8). Then at most one call per company and source, counted separately for live and for each replay; a changed version of a story counts as its own source (B7).
 - After a significant move: the full read (A6) comes first, then the Predictor's call for that company. The full read is done even when that company already has a call on the story; that call is then reused.
 - On a call started by a story, the Predictor is shown the story's text.
 
@@ -191,16 +192,27 @@ Lost:
 B. Open [OPEN]
 
 1. Research articles: decided, now A10.
-2. Sector, industry and market links for a MENTIONS story. Fable's pick: none. Each company link already holds those numbers.
+2. Sector, industry and market links for a MENTIONS story: decided 2026-12-06, none (A1). Each company link already carries its stock, sector, industry and market returns, so a stock's move against any of them needs no other link; a sector search finds the story through its companies.
 3. A story with no company link has no price numbers. Owner's parked idea: link it to the S&P node.
-4. A story whose own text states the price move cannot be used to predict that move (DRIVER_RULES.md 1.25). It can still explain it. Not yet in Way 2a. Example: bzNews_48486662, "Teradyne Shares Jump Over 23% Pre-Market Amid Strong Q3 Results".
-5. Track record: one story can start calls for many companies. Proposed: show two counts, calls and the stories that started them.
-6. Replay: history holds no stories with several companies, so replay and live see different news. Smallest option: no bulk download; note the date this coverage starts.
-7. Edits: the news plan's rules ("When a story changes", NewsMultipleSymbols.md) are not reviewed with the owner. Does an edited version count as a new source for a call? Sentence to add: "A price window that ended before a ticker was added cannot count as a reaction to that mention, or start a call."
-8. Provider: it must give each story's full ticker list and edit times. Massive's documents list both; our key has no access yet. IBKR's documents show no ticker list. It must also deliver stories with no ticker and stories with only an untracked ticker (test: D2).
-9. Which price moves create a watch, and when a watch ends (to-do item 9). DRIVER_LearnerPredictor.md: only a qualifying daily move; the watch ends when its last explanation is taken back. DriverCreation.md: any explained move; no end.
-10. A cause link whose two facts are found in two companies' full reads.
-11. Write the watch and match rule in one file only and point to it from the other (Codex: DriverCentralSystem.md, After saving).
+4. A story that states the price move: decided 2026-12-06, nothing added. A call is graded from the first verified tradable price after its decision time (DRIVER_LearnerPredictor.md, Grading), so a move the story states from before that time is background, in live and in the call after a significant move. A call may use only the text verifiably available at its decision time (DRIVER_RULES.md 1.25, 7.6); edited stories: B7. The repeat check stops confirmed repeats; an uncertain case can still pass (A8).
+5. Track record [AGREED 2026-12-06]: results show two counts, calls and the stories that started them (300 company calls from 1 story). Each call gets its own grade. Within one reporting period and run, each call is counted once and each original story once, even if an edit started more calls. The second count is stories, not events: several stories can report one event. Existing records are enough; nothing new is stored.
+6. Old multi-company stories [AGREED 2026-12-06]: brought in by re-running the existing backfill at go-live, after the new intake rules (D1) are built. No cutoff date and no new field. Flag any replay period that still has only single-company news. Once the watch check is ready (D2), save an old feed story with no tracked ticker only if it matches a watch active when the replay reaches that version.
+7. Edited stories [AGREED 2026-12-06]:
+   - Versions: no earlier version of a story is stored. Its last-updated time is its version stamp, also for the first copy received; created stays the original publication time. In replay a saved story counts from the provider's last-updated time of the copy held, or from that copy's arrival time when it is known to be later (A10, Time). Example: a version stamped 10:05 and received at 10:07 is usable from 10:07. Live always uses the actual arrival.
+   - A changed version that arrives is handled as any arriving story (A1, A5 to A8). A fact already saved from the story is not saved again; any other watched fact must pass the usual repeat check (A8) before it starts a call. A changed version counts as its own source for the one-call limit (A7).
+   - Edits and price windows: original publication sets the price windows. Companies tagged from the start keep their usual windows.
+   - For a practice call (the call after a significant move), use the wording available at the decision being tested. If it is gone, reuse the saved call for that company and version in the same run, or skip that test. A price move can trigger a new practice call on an edit only if verified prices already available show that the qualifying move happened after the edit became available; otherwise only that practice call is skipped, with no extra price look-up. A fresh watched fact can still trigger a prediction as usual.
+   - If an edit adds a tracked company, link it and check watches normally. Use a price window as a trigger for that company only if a dated copy shows the ticker was present by the window's start; a blank link time stays unknown. No new field, counter or change to company-link times. No confirmed case of an added company was found; how often it happens is unknown.
+   - Links on an edit: when a newer, complete ticker list changes, the company, sector, industry and market links are updated together. A company that stays keeps its valid prices; its link changes name only when the full list goes from one ticker to several, or back. A removed company loses its link and that story's price numbers for it; a call already made stays and is graded. A story that loses its last tracked company stays saved, with no company link. A company that is added back follows the added-company point above. Accepted: after a company is removed, this story starts no practice call for it.
+8. Provider: it must give each story's full ticker list and edit times. Massive's documents list both; our key has no access yet. IBKR's documents show no ticker list. It must also deliver stories with no ticker and stories with only an untracked ticker (test: D2). With Massive, a story's ID is built from benzinga_id, so that it equals the saved ID (bzNews_ plus the story number). A story fetched again then lands on its saved record and is not saved twice. To confirm on real data [owner, 2026-12-06]. Verify on Massive's live feed that ticker lists are complete, edits keep the same story ID with a later update time, and both untracked-only and tickerless stories reach the watch check. Measure the delay from publication to that check for one known tickerless release [owner, 2026-12-06].
+9. Which Drivers a company watches [AGREED 2026-12-06]:
+   - Save every supported Learner explanation, whether the move was big or small. Each identifies a candidate watch for the company whose stock moved. The watch covers a specific Driver and the company the fact is about. A shared fact is about no company (A4).
+   - A watch is active if at least one explanation for that candidate has both confidence and strength (weightage) at or above their minimums. Ask for both scores. If either is unknown, keep the explanation, but it cannot qualify the watch.
+   - Set the minimums after testing real explanations. Calculate the watchlist when needed using the explanations and minimums in effect at that point in the live run or replay. Watches have no age limit.
+   - A fresh, verified fact matching an active watch can start a call for the watching company (A7, A8).
+   - The Learner may correct or withdraw an explanation when evidence changes its judgment about the original move. The change applies when recorded. Poor later predictions alone do not end a watch.
+10. A cause or offset link across two companies' reads of one story [AGREED 2026-12-06]. Nothing added (DriverCentralSystem.md section 3, step 6). Either company's read can report the link and can use a fact saved earlier from the same story. Save the link once both facts are saved and a verified quote says which drove or offset which. Otherwise, keep the facts that qualified. A link no source states is not saved as CAUSED_BY or OFFSET_BY: the Learner keeps it in its own explanation (DRIVER_RULES.md 3.53).
+11. One home for the watch and match rule [AGREED 2026-12-06]: A4 and B9 are written once, in DriverCentralSystem.md. DriverCreation.md keeps its one-line definition of a watchlisted Driver and points there.
 12. A1's cost (final yes on A1: 2026-12-06): up to 24 price look-ups per link (12 numbers, each from a start and an end price); 5 links can need 120. One look-up can contact the provider several times when a price is missing. The daily count of such stories is unknown until a provider key works. When links go live (D, Order), measure the real requests and the delay. No cap for now.
 13. Macro and sector news [AGREED 2026-12-06]. Nothing new is built: a story about no company follows A1, A5 to A8 and D2.
    - Why nothing is needed: the live stream already sends such stories; the rule book already covers facts about no company (DRIVER_RULES.md A2.8, 3.41).
@@ -215,21 +227,26 @@ Write "DriverUpdate" in DriverCreation.md and "fact" in DriverCentralSystem.md. 
 
 DriverCreation.md
 - Terms, "Watchlisted Driver": after "goes on that company's watchlist" add ", together with the company that DriverUpdate is about (none if it is shared, DRIVER_RULES.md 3.9)". [this wording AGREED]
+- Terms, "Watchlisted Driver", and open question 6: point to B9 (when a watch is active).
 - After Ground rules, new block "News and companies": A1.
 - Ground rules, "Every source has returns": add "A story linked to several companies carries one set per company."
 - Ground rules, "One call per source and company": replace "A story naming two companies gets one call per company." with A7 "Who", from "A company gets a call" to the end.
 - What the DCS reads, News: replace the bullet with A5 and the news parts of A6. Add: until the reader passes its test (D), a story linked to several companies gets links and price numbers only.
 - Who reads and who calls, the Predictor: add A7, "On a call started by a story".
 - Replay, "quiet sources get only the watchlist check": add A6, "Replay".
-- Way 2a: add A7 "After a significant move", A8 "After a significant move", and B4 once it is decided.
-- Way 2b: replace "the DCS finds an update to one of the company's watchlisted Drivers" with the match rule (A4) and A7, "When" and "Who".
+- Way 2a: add A7 "After a significant move", A8 "After a significant move" and B4.
+- Way 2b: replace "the DCS finds an update to one of the company's watchlisted Drivers" with a pointer to the match rule in DriverCentralSystem.md, and A7, "When" and "Who".
 - Way 2d and open question 1: A8.
+- Open question 2 (edited stories): B7.
 - Open question 4b: replace "so a Driver that isn't watchlisted isn't looked for in news" with "so a Driver that isn't watchlisted is looked for in news only after a significant move of the company".
 - What the DCS reads, News, and Way 2b: add A9, "Next story".
 - After "News and companies", new block "Research articles": A10 and its block "No price numbers on a research article". It replaces open question 5. Ground rules, "Every source has returns": replace "Research articles may be an exception; see Open questions." with "A story or research article with no company link has none."
 
 DriverCentralSystem.md
 - Words, "Watchlist": replace its text with A4, "A company's watchlist holds".
+- Words, "Watchlist": point to B9 (when a watch is active).
+- Shared instruction for workflow prompts: replace "`weightage` (strength) and `confidence` are optional" with a request for both scores; a score stays blank only when it is unknown (B9).
+- Section 4, links: add "A Learner item may correct or withdraw an explanation the Learner made earlier. It names the company, the trading day and the fact. A new judgment replaces the old one. A withdrawal removes the explanation and keeps the fact. Leaving a fact off the list changes nothing." [this wording AGREED] Today an item with `request_link = false` leaves existing links in place. Two producers judging the same company, day and fact stay apart (DRIVER_RULES.md A2.2; EXPLAINED_BY.md section 5).
 - Shared instruction for workflow prompts: after "a short statement of the fact" add "The statement names the one company the fact is about (none for a shared fact)." [proposed by Fable; the owner did not object] Reason: an item that fits two facts is stopped (section 4, step 3).
 - Section 2, last paragraph: say that "known Driver" means known for the company the fact is about.
 - Section 3, after the first line: add the two news cases of A6 (watch read; full read for the company that moved) and the rule for a fact about another company. Add: saving such a fact does not finish that company's own steps (DRIVER_RULES.md 8.14).
@@ -252,12 +269,15 @@ Files not edited here: lines to hand to the owner
 - "Keep the existing ticker-based INFLUENCES/MENTIONS rules when applicable" (against A10): EXPLAINED_BY.md 6.2. A10 also answers to-do 7.1, 7.2 and the research questions of to-do item 5.
 - "An older source found late is processed as history at its own public time" (to settle with B14): DRIVER_RULES.md 8.16.
 - The Learner's instructions, not yet written (owner, 2026-12-06): when explaining a move, "always check the macro & sector state first". This is not a news rule and needs nothing built: the sector's, industry's and market's moves are stored and the Learner can read them. Evidence: E.
+- DRIVER_LearnerPredictor.md, "Call outcomes": add the two counts of B5.
+- Watches only from a "qualifying close-to-close move" (against B9: any explained move; the two scores decide): DRIVER_LearnerPredictor.md, Predictor. B9 also answers to-do item 9; with A4 and A7 it answers to-do 4.6.
+- DRIVER_RULES.md 3.53, last sentence ("Causes the Learner guesses are kept elsewhere, marked as guesses"): say where they are kept, "in the Learner's own explanation" (B10).
 - NewsMultipleSymbols.md stays untouched until every point has moved into the two design files. Then it is marked replaced.
 
 D. Build before switch-on
 
 Order [RULE 8.13]: links go live first. Facts are read from stories linked to several companies only after D3 is built and the reader passes a test on real such stories. A wrong company on a fact is permanent.
-Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a deal between two tracked companies (two facts); a watching company that is not tagged; a watched Driver's fact about a second company that nobody watches (skipped); a ticker added by a later edit; a headline that states the price move; a Learner item that cites a two-company deal without naming whose fact it means (stopped); the number of company links (two tracked companies: 2; two tickers, one tracked: 1); a story with no tracked ticker, both outcomes (a watch yes: saved with no company link; no yes: only the one-line record).
+Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a deal between two tracked companies (two facts); a watching company that is not tagged; a watched Driver's fact about a second company that nobody watches (skipped); a ticker added by a later edit; an edit where one ticker becomes several, where several become one, and where the last tracked ticker is removed; a late price after a company was removed; a headline that reports an earlier price move (it can be used if the call otherwise qualifies; the call is graded from the first verified tradable price after the decision); a Learner item that cites a two-company deal without naming whose fact it means (stopped); the number of company links (two tracked companies: 2; two tickers, one tracked: 1); a story with no tracked ticker, both outcomes (a watch yes: saved with no company link; no yes: only the one-line record).
 
 D1. Before links go live
 - Stop dropping stories with 2 or more tickers (config/feature_flags.py:105, REJECT_MULTIPLE_SYMBOLS).
@@ -265,6 +285,11 @@ D1. Before links go live
 - Name the link by the ticker count. Add MENTIONS to the link names in code (XBRL/xbrl_core.py:153 has only INFLUENCES).
 - Keep a company's link when its sector, industry or a price number is missing. Today the company is skipped (neograph/mixins/utility.py:213).
 - On an edit that changes the ticker list, fix the links in the same step. Today links are only added.
+- An edit is recognised when a copy of a saved story arrives with a later updated time and a different title, text or ticker list, never by the gap between a story's two time stamps.
+- A link added by an edit is not stamped with the story's first time. Its time stays blank.
+- A late price fills numbers only on a link that still exists. Today the link writer creates the link if it is missing (neograph/Neo4jManager.py:1075).
+- A link that changes name keeps its price numbers.
+- Massive reader: story ID = bzNews_ plus benzinga_id (B8). Test: a story already saved is matched, not saved twice.
 - Compare a story's versions by real time, with time zones. Today they are compared as text (neograph/mixins/news.py:298).
 - Searches: use both link names, filter before picking the top results, return a story once.
 - Look-ahead guard (it hides future prices from predictions): add MENTIONS and the 3 fields it misses (session_sector, session_industry, session_macro).
@@ -315,6 +340,8 @@ E. Evidence (measured; record in brackets)
 - The stronger model (A8): on ten real packets the Decider caught 2 of 3 repeats and dropped no new event; the clue question caught the third; Sonnet 5.5 was right on 10 of 10, in about 2 seconds and half a cent (pay-per-use equivalent) each. The clue question and the Sonnet prompt are frozen there. [DriverWorkflow/ContextSearchEvidence/NewsRepeatSonnetPilot_20261203.md]
 - For the pending test (A8), our database holds 3,405 earnings headlines that arrived after the company's own 8-K the same day, and 1,308 dividend headlines (288 companies with two or more).
 - Sector moves (for the Learner's instructions, section C): of 152,813 daily moves of 2.2 points or more against the market (796 companies, 831 trading days to 2026-04-27), 23% were under 2.2 points against the stock's own sector. In Energy, Utilities and Real Estate the sector moved the same way in 46% to 64% of such moves; in six other sectors in 11% to 22%. One run; cut-offs chosen by Fable. [live database, 2026-12-06]
+- Updated stories (B7): of 348,670 saved stories, 340,699 (97.7%) have no update or one within 10 seconds of creation (195,374 within 2 seconds), 3,583 have one within 11 seconds to 5 minutes, and 4,388 a later one. This is the gap between the provider's two time stamps; it does not show whether the text changed. [live database, 2026-12-06]
+- Added companies (B7): no case found. No saved story links to several companies; of 180 recent stories in the queue store, 1 is held in two versions, with the same ticker; in the old feed log no story's ticker list differed between copies. Intake rejected every message with several tickers, so an added ticker could not have left a trace. [live database; queue store; benzinga/benzinga_news_errors.log; 2026-12-06]
 - No-ticker stories (B13): of the 24 distinct no-ticker headlines in benzinga/benzinga_news_errors.log (2025-01-23 and 01-24), 2 were market facts (an EIA weekly number, a Bank of Japan rate rise); the rest were commentary, politics, opinion, crypto and 2 test posts.
 
 ### CODEX
