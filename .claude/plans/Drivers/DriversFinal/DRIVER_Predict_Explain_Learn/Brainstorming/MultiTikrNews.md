@@ -118,7 +118,7 @@ One rule for news, filings and transcripts. It replaces only the watchlist trigg
 
 A8. The repeat check [AGREED; one test pending]
 
-- Where: in the DCS, once for each fact that matches a watch, right after the fact is verified and before any company is called. Example: 30 stories report one Fed cut and 300 companies watch it. That is 30 checks and 300 calls.
+- Where: in the DCS, once for each fact that matches a watch, right after the fact is verified and before any company is called. It does not run for a fact that can start no call (A7, When). Example: 30 stories report one Fed cut and 300 companies watch it. That is 30 checks and 300 calls.
 - A repeat = a fact with the same Driver and company (or both shared) as an earlier saved fact, and with either the same event or the same number for the same period, and nothing added. "Earlier" = saved from a source that was public before this one. A changed number or another event is new. Next quarter's dividend at the same $0.32 is new.
 - A fact counts as a repeat only when an earlier saved fact matches, or the story itself says it is old ("as announced on June 4"). If it cannot be told, the call is still allowed.
 - A repeat starts no call.
@@ -220,6 +220,7 @@ B. Open [OPEN]
    - Accepted: until a company has the watch, such a fact starts no watchlist call for it (its other triggers still work); a missed live call stays missed; a skipped story can be used in replay only with proof that its exact text was public and available to that replay by then (DRIVER_RULES.md 7.6; B14); one such fact can call many companies at once, uncapped.
    - Results: A8's decision record shows which fact started a call; the call's graded result shows whether it won; each company's call is counted once.
 14. Research inside a replay (owner, 2026-12-05). A replay's Learner explains an old move with an article it finds on today's web. The fact and explanation are saved. The watch applies live if this replay is used to build the company's live history. Open: may later replayed days use them? Today's rule: only if the article is proven public by then (DRIVER_RULES.md 7.6, A2.5). A copy found today can qualify if it shows what the article already said before the replayed review. Owner: it must work, or history fills too slowly; he will test whether Perplexity or another search service can establish that reliably.
+15. A stock's price move is never saved as a fact [AGREED 2026-12-06]: not the company's own, not another company's. How: the DCS refuses it when a fact is saved, under a new Driver or an existing one; the workflows' shared instruction tells them to cite any supported event or result instead, and to leave the cause open when it is unknown. An event that a price triggers (a delisting notice, a buyback) is saved as its own fact. This rule is only about how a stock traded. It does not touch a price that is part of an event (a share sale, buyback or takeover price), an analyst's price target, or market-wide prices that are Drivers (oil price, the Fed funds rate, DRIVER_RULES.md 3.41). Accepted: a peer's price move alone cannot create a watch.
 
 C. Where each rule goes at the end
 
@@ -246,10 +247,12 @@ DriverCentralSystem.md
 - Words, "Watchlist": replace its text with A4, "A company's watchlist holds".
 - Words, "Watchlist": point to B9 (when a watch is active).
 - Shared instruction for workflow prompts: replace "`weightage` (strength) and `confidence` are optional" with a request for both scores; a score stays blank only when it is unknown (B9).
+- Shared instruction for workflow prompts, table: add the row "Price moves | Do not list how a stock traded as a fact. Cite any supported event or result instead. If the cause is unknown, leave it open." (B15)
 - Section 4, links: add "A Learner item may correct or withdraw an explanation the Learner made earlier. It names the company, the trading day and the fact. A new judgment replaces the old one. A withdrawal removes the explanation and keeps the fact. Leaving a fact off the list changes nothing." [this wording AGREED] Today an item with `request_link = false` leaves existing links in place. Two producers judging the same company, day and fact stay apart (DRIVER_RULES.md A2.2; EXPLAINED_BY.md section 5).
 - Shared instruction for workflow prompts: after "a short statement of the fact" add "The statement names the one company the fact is about (none for a shared fact)." [proposed by Fable; the owner did not object] Reason: an item that fits two facts is stopped (section 4, step 3).
 - Section 2, last paragraph: say that "known Driver" means known for the company the fact is about.
 - Section 3, after the first line: add the two news cases of A6 (watch read; full read for the company that moved) and the rule for a fact about another company. Add: saving such a fact does not finish that company's own steps (DRIVER_RULES.md 8.14).
+- Section 3, step 6 (the check): add "The check refuses a fact that only says how a stock traded: its price, its rise or fall, a high or low. This holds under a new Driver and under an existing one." (B15)
 - Section 4, step 1: replace "If the DCS has yet to process it under section 3, run section 3 first." with A6, "A listed fact never starts a read".
 - Section 6: "After saving" becomes A7 and A8. "Shared facts" becomes A3 "A shared fact is saved once" and "A fact about named companies", with a pointer to A5. "Repeats" becomes A8. "Which sources": news is decided (A5, A6); keep the line for old history only.
 - Words, and a new short section after section 4: A9, all but "Next story".
@@ -272,18 +275,19 @@ Files not edited here: lines to hand to the owner
 - DRIVER_LearnerPredictor.md, "Call outcomes": add the two counts of B5.
 - Watches only from a "qualifying close-to-close move" (against B9: any explained move; the two scores decide): DRIVER_LearnerPredictor.md, Predictor. B9 also answers to-do item 9; with A4 and A7 it answers to-do 4.6.
 - DRIVER_RULES.md 3.53, last sentence ("Causes the Learner guesses are kept elsewhere, marked as guesses"): say where they are kept, "in the Learner's own explanation" (B10).
+- DRIVER_RULES.md says nothing on saving a stock's price move as a fact (1.25 covers predictions only): add B15.
 - NewsMultipleSymbols.md stays untouched until every point has moved into the two design files. Then it is marked replaced.
 
 D. Build before switch-on
 
 Order [RULE 8.13]: links go live first. Facts are read from stories linked to several companies only after D3 is built and the reader passes a test on real such stories. A wrong company on a fact is permanent.
-Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a deal between two tracked companies (two facts); a watching company that is not tagged; a watched Driver's fact about a second company that nobody watches (skipped); a ticker added by a later edit; an edit where one ticker becomes several, where several become one, and where the last tracked ticker is removed; a late price after a company was removed; a headline that reports an earlier price move (it can be used if the call otherwise qualifies; the call is graded from the first verified tradable price after the decision); a Learner item that cites a two-company deal without naming whose fact it means (stopped); the number of company links (two tracked companies: 2; two tickers, one tracked: 1); a story with no tracked ticker, both outcomes (a watch yes: saved with no company link; no yes: only the one-line record).
+Test cases: two companies' equal numbers; a shared fact; an unclear company; two equal deals; a deal between two tracked companies (two facts); a watching company that is not tagged; a watched Driver's fact about a second company that nobody watches (skipped); a ticker added by a later edit; an edit where one ticker becomes several, where several become one, and where the last tracked ticker is removed; a late price after a company was removed; a headline that reports an earlier price move (it can be used if the call otherwise qualifies; the call is graded from the first verified tradable price after the decision); a Learner item that cites a two-company deal without naming whose fact it means (stopped); the number of company links (two tracked companies: 2; two tickers, one tracked: 1); a story with no tracked ticker, both outcomes (a watch yes: saved with no company link; no yes: only the one-line record); a stock's price move listed by a workflow (no Driver, no fact, no link); a stock's price move that fits an existing Driver (not saved); an offering priced at $20 after which shares rose to $23 (the $20 offering price is kept with its event; the $23 trading price stays in the story text).
 
 D1. Before links go live
 - Stop dropping stories with 2 or more tickers (config/feature_flags.py:105, REJECT_MULTIPLE_SYMBOLS).
 - Save the feed's full ticker list on the story. Today it is cut to tracked tickers first (redisDB/BaseProcessor.py:180).
-- Name the link by the ticker count. Add MENTIONS to the link names in code (XBRL/xbrl_core.py:153 has only INFLUENCES).
-- Keep a company's link when its sector, industry or a price number is missing. Today the company is skipped (neograph/mixins/utility.py:213).
+- Name the link by the ticker count. Add MENTIONS to the link names in code (XBRL/xbrl_core.py:153 has only INFLUENCES). The link writer also types the name itself: neograph/mixins/utility.py:414 (company), 424, 441 and 458 (sector, industry, market).
+- Keep a company's link when its sector, industry or a price number is missing. Today a missing sector or industry skips the company (neograph/mixins/utility.py:213); a missing price number does not.
 - On an edit that changes the ticker list, fix the links in the same step. Today links are only added.
 - An edit is recognised when a copy of a saved story arrives with a later updated time and a different title, text or ticker list, never by the gap between a story's two time stamps.
 - A link added by an edit is not stamped with the story's first time. Its time stays blank.
@@ -292,7 +296,7 @@ D1. Before links go live
 - Massive reader: story ID = bzNews_ plus benzinga_id (B8). Test: a story already saved is matched, not saved twice.
 - Compare a story's versions by real time, with time zones. Today they are compared as text (neograph/mixins/news.py:298).
 - Searches: use both link names, filter before picking the top results, return a story once.
-- Look-ahead guard (it hides future prices from predictions): add MENTIONS and the 3 fields it misses (session_sector, session_industry, session_macro).
+- Look-ahead guard (it hides future prices from predictions): block the 3 fields it misses (session_sector, session_industry, session_macro) in .claude/hooks/pit_gate.py and .claude/filters/rules.json. Its instruction text (.claude/skills/pit-envelope/SKILL.md, Forbidden Keys) needs the same 3 fields, and MENTIONS beside INFLUENCES. The two guard files hold no link names.
 - Fix-up scripts and docs that assume one company per story: add MENTIONS.
 
 D2. Before the watch check covers stories with no tracked company
@@ -335,8 +339,8 @@ E. Evidence (measured; record in brackets)
 - The feed's tags follow what a story is about (A5): of 1,303 saved headlines naming Nvidia, 42 are tagged with another company.
 - Why no filter (A5): an old log holds 100 real stories with no tracked company, 52 with no ticker and 48 with only untracked tickers such as XOM, JPM and MSFT. "EIA Weekly Distillates Stocks 3.070M Barrel Draw..." had no ticker, channel or tag. The live feed brought 14 and 8 stories with no ticker on 2025-01-23 and 01-24. [benzinga/benzinga_news_errors.log]
 - The Decider costs about 85 tokens per question; 9.09 cents bought 4.54 million tokens. [DriverWorkflow/DriverUpdateWorkflow.md, "Extra questions in the same grid"]
-- The watch question (A5): on 140 real stories and 3 Driver names it found 15 of 15 real facts with 0 wrong yeses of 385. "Is this about [Driver]?" gave 2 wrong yeses. "Does this story report a change in [Driver]?" missed all 3 stories of a Fed hold. One run; cases picked and labeled by Fable. [Fable's notes folder, shared_watch_question_test_20261203]
-- "Cannot be told" still allows the call (A8): on 50 real headline-only stories with no history, the Decider called 34 unclear. 29 of those arrived within 15 minutes of the announcement. Each of the 4 late ones had an earlier filing or story in our database. The Decider's three-way question is frozen there. [DriverWorkflow/ContextSearchEvidence/NewsFreshness50Headlines_20261203.md]
+- The watch question (A5): on 140 real stories and 3 Driver names it found 15 of 15 real facts with 0 wrong yeses of 385 (420 questions: 15 where yes is right, 385 where no is right, 20 not scored). "Is this about [Driver]?" gave 2 wrong yeses. "Does this story report a change in [Driver]?" missed all 3 stories of a Fed hold. One run; cases picked and labeled by Fable. [Fable's notes folder, shared_watch_question_test_20261203]
+- "Cannot be told" still allows the call (A8): on 50 real headline-only stories with no history, the Decider called 34 unclear. 29 of those arrived within 15 minutes of the announcement, and 1 was not timed (a misspelled name). Each of the 4 late ones had an earlier filing or story in our database. The Decider's three-way question is frozen there. [DriverWorkflow/ContextSearchEvidence/NewsFreshness50Headlines_20261203.md]
 - The stronger model (A8): on ten real packets the Decider caught 2 of 3 repeats and dropped no new event; the clue question caught the third; Sonnet 5.5 was right on 10 of 10, in about 2 seconds and half a cent (pay-per-use equivalent) each. The clue question and the Sonnet prompt are frozen there. [DriverWorkflow/ContextSearchEvidence/NewsRepeatSonnetPilot_20261203.md]
 - For the pending test (A8), our database holds 3,405 earnings headlines that arrived after the company's own 8-K the same day, and 1,308 dividend headlines (288 companies with two or more).
 - Sector moves (for the Learner's instructions, section C): of 152,813 daily moves of 2.2 points or more against the market (796 companies, 831 trading days to 2026-04-27), 23% were under 2.2 points against the stock's own sector. In Energy, Utilities and Real Estate the sector moved the same way in 46% to 64% of such moves; in six other sectors in 11% to 22%. One run; cut-offs chosen by Fable. [live database, 2026-12-06]
