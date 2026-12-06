@@ -3,7 +3,7 @@
 News and research articles: links, watches, reads, calls and the repeat check. Agreed rules, open decisions, and where each rule goes at the end. Rewritten 2026-12-03; A9 and A10 added 2026-12-05.
 
 How to read
-- [AGREED] = the owner said yes (2026-12-02 to 2026-12-05). [RULE] = already in DRIVER_RULES.md. [OPEN] = the owner has not decided.
+- [AGREED] = the owner said yes (2026-12-02 to 2026-12-06). [RULE] = already in DRIVER_RULES.md. [OPEN] = the owner has not decided.
 - Nothing here is applied yet to DriverCreation.md or DriverCentralSystem.md. On the owner's word, section C is applied in one go.
 - Owner's standard: smallest change, reuse what exists, re-check every place that assumes one story means one company.
 
@@ -154,7 +154,7 @@ A company with no Company record, such as Microsoft today. One rule for every ki
 A10. Research articles [AGREED 2026-12-04 and 2026-12-05]
 
 - Wanted: the same use as a feed story, the same structure as far as possible, no field that only Massive or Benzinga has, least new machinery; where a news rule already covers a case, it is used unchanged.
-- To stay possible later: stories about no company taken directly from the feed provider (B13); those must be able to get the watch check and start calls.
+- Stories about no company taken directly from the feed provider get the watch check and can start calls: B13.
 - The article has no company link, no INFLUENCES or MENTIONS link and no price numbers (B3): the shape of a feed story with no tracked ticker (A1).
 - Its facts follow A3 unchanged, each keeping the company it is about, none for a shared fact. A fact about a company that is not tracked: A9.
 - Both points hold whatever the article is about: a company, no company, or a company that is not tracked.
@@ -170,7 +170,7 @@ A10. Research articles [AGREED 2026-12-04 and 2026-12-05]
 - Repeats under the Time rule: once a Learner's fact is available, even with an empty time, a story published after that moment, adding nothing, is a repeat (A8); for an earlier decision the fact shows nothing, and the usual check still runs. Accepted: a fact the Learner saves just before the feed's first story on that event makes that story a repeat.
 - Publication time: kept only as the article shows it: an exact time with its zone, or none; a fact with an empty time is saved, explains and makes its watch, and is left out where the order of events decides (DRIVER_RULES.md 7.5, 7.6); for repeats, the point above applies.
 - Replay: an article found today can explain an old move; its use by later replayed days is open (B14).
-- Build: D5. Open: B13, B14, and D5's open point.
+- Build: D5. Open: B14 and D5's open point.
 
 No price numbers on a research article [AGREED 2026-12-04]
 
@@ -197,12 +197,16 @@ B. Open [OPEN]
 5. Track record: one story can start calls for many companies. Proposed: show two counts, calls and the stories that started them.
 6. Replay: history holds no stories with several companies, so replay and live see different news. Smallest option: no bulk download; note the date this coverage starts.
 7. Edits: the news plan's rules ("When a story changes", NewsMultipleSymbols.md) are not reviewed with the owner. Does an edited version count as a new source for a call? Sentence to add: "A price window that ended before a ticker was added cannot count as a reaction to that mention, or start a call."
-8. Provider: it must give each story's full ticker list and edit times. Massive's documents list both; our key has no access yet. IBKR's documents show no ticker list.
+8. Provider: it must give each story's full ticker list and edit times. Massive's documents list both; our key has no access yet. IBKR's documents show no ticker list. It must also deliver stories with no ticker and stories with only an untracked ticker (test: D2).
 9. Which price moves create a watch, and when a watch ends (to-do item 9). DRIVER_LearnerPredictor.md: only a qualifying daily move; the watch ends when its last explanation is taken back. DriverCreation.md: any explained move; no end.
 10. A cause link whose two facts are found in two companies' full reads.
 11. Write the watch and match rule in one file only and point to it from the other (Codex: DriverCentralSystem.md, After saving).
 12. Final yes on A1. Cost: up to 24 price reads per link; the daily count of such stories is unknown.
-13. Macro news straight from the feed provider (owner's to-do, 2026-12-05): take stories about no company directly from the provider in use (Benzinga, Massive) and tie them to a macro node or similar (see B3). To discuss before A10 is called done.
+13. Macro and sector news [AGREED 2026-12-06]. Nothing new is built: a story about no company follows A1, A5 to A8 and D2.
+   - Why nothing is needed: the live stream already sends such stories; the rule book already covers facts about no company (DRIVER_RULES.md A2.8, 3.41).
+   - Not built: a macro node (B3 stays parked; no rule would read its numbers), a separate fetch by topic, a download of old macro news.
+   - Accepted: until a company has the watch, such a fact starts no watchlist call for it (its other triggers still work); a missed live call stays missed; a skipped story can be used in replay only with proof that its exact text was public and available to that replay by then (DRIVER_RULES.md 7.6; B14); one such fact can call many companies at once, uncapped.
+   - Results: A8's decision record shows which fact started a call; the call's graded result shows whether it won; each company's call is counted once.
 14. Research inside a replay (owner, 2026-12-05). A replay's Learner explains an old move with an article it finds on today's web. The fact and explanation are saved. The watch applies live if this replay is used to build the company's live history. Open: may later replayed days use them? Today's rule: only if the article is proven public by then (DRIVER_RULES.md 7.6, A2.5). A copy found today can qualify if it shows what the article already said before the replayed review. Owner: it must work, or history fills too slowly; he will test whether Perplexity or another search service can establish that reliably.
 
 C. Where each rule goes at the end
@@ -247,6 +251,7 @@ Files not edited here: lines to hand to the owner
 - The rule that saves a research article sits beside the skip rule in DRIVER_RULES.md 9.5, EXPLAINED_BY.md 6.2 and NewsMultipleSymbols.md ("Research exception"); keep it when the skip rule changes.
 - "Keep the existing ticker-based INFLUENCES/MENTIONS rules when applicable" (against A10): EXPLAINED_BY.md 6.2. A10 also answers to-do 7.1, 7.2 and the research questions of to-do item 5.
 - "An older source found late is processed as history at its own public time" (to settle with B14): DRIVER_RULES.md 8.16.
+- The Learner's instructions, not yet written (owner, 2026-12-06): when explaining a move, "always check the macro & sector state first". This is not a news rule and needs nothing built: the sector's, industry's and market's moves are stored and the Learner can read them. Evidence: E.
 - NewsMultipleSymbols.md stays untouched until every point has moved into the two design files. Then it is marked replaced.
 
 D. Build before switch-on
@@ -269,6 +274,7 @@ D2. Before the watch check covers stories with no tracked company
 - Send such a story to the check instead of dropping it. Today a story with no ticker is refused (benzinga/bz_news_schemas.py:56) and one with only untracked tickers is dropped (redisDB/BaseProcessor.py:166). The news writer already saves a story with no link (neograph/mixins/news.py:336). The steps before it are not checked.
 - Ask shared and company watches in one request per story. The watch read uses those answers as its Ask step.
 - Write the one-line record for each story that is not saved (A1).
+- Test, repeated before changing provider (B8): known releases (a Fed decision, an inflation or jobs figure) reach the watch check when they carry no ticker and when they carry only an untracked ticker such as SPY. None is missed; the delay is recorded.
 
 D3. Before facts are read from stories linked to several companies
 - Put the fact's company in the fact ID. Today: du:{source}:{driver}:{scope} (driver_reference/core/driver_ids.py:298).
@@ -308,6 +314,8 @@ E. Evidence (measured; record in brackets)
 - "Cannot be told" still allows the call (A8): on 50 real headline-only stories with no history, the Decider called 34 unclear. 29 of those arrived within 15 minutes of the announcement. Each of the 4 late ones had an earlier filing or story in our database. The Decider's three-way question is frozen there. [DriverWorkflow/ContextSearchEvidence/NewsFreshness50Headlines_20261203.md]
 - The stronger model (A8): on ten real packets the Decider caught 2 of 3 repeats and dropped no new event; the clue question caught the third; Sonnet 5.5 was right on 10 of 10, in about 2 seconds and half a cent (pay-per-use equivalent) each. The clue question and the Sonnet prompt are frozen there. [DriverWorkflow/ContextSearchEvidence/NewsRepeatSonnetPilot_20261203.md]
 - For the pending test (A8), our database holds 3,405 earnings headlines that arrived after the company's own 8-K the same day, and 1,308 dividend headlines (288 companies with two or more).
+- Sector moves (for the Learner's instructions, section C): of 152,813 daily moves of 2.2 points or more against the market (796 companies, 831 trading days to 2026-04-27), 23% were under 2.2 points against the stock's own sector. In Energy, Utilities and Real Estate the sector moved the same way in 46% to 64% of such moves; in six other sectors in 11% to 22%. One run; cut-offs chosen by Fable. [live database, 2026-12-06]
+- No-ticker stories (B13): of the 24 distinct no-ticker headlines in benzinga/benzinga_news_errors.log (2025-01-23 and 01-24), 2 were market facts (an EIA weekly number, a Bank of Japan rate rise); the rest were commentary, politics, opinion, crypto and 2 test posts.
 
 ### CODEX
 
