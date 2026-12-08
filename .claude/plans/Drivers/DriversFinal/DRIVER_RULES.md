@@ -2,11 +2,11 @@
 
 **Target state.** One build covers everything in this rulebook except what the owner excludes or keeps off. See “Target scope” in the [Overview](#overview). Honor all proof gates and the limits in 9.3, 9.4, 9.6 and 9.9.
 
-This file wins over every older document. For fact subjects, News and daily explanations, use EXPLAINED_BY.md/NewsMultipleSymbols.md; FINAL_DESIGN.md is unmaintained background for this revision. For other unresolved conflicts between older documents, use [`Archive/DRIVER_RULES.md`](Archive/DRIVER_RULES.md) Part C4, “Which source wins”.
+This file wins over every older document. For fact subjects, News and daily explanations, use EXPLAINED_BY.md/MultiTikrNews.md; FINAL_DESIGN.md is unmaintained background for this revision. For other unresolved conflicts between older documents, use [`Archive/DRIVER_RULES.md`](Archive/DRIVER_RULES.md) Part C4, “Which source wins”.
 
 ### Final check before building
 
-  1. 🟡 EXPLAINED_BY: current design in [EXPLAINED_BY.md](DRIVER_Predict_Explain_Learn/References/EXPLAINED_BY.md), also drawing on [NewsMultipleSymbols.md](DRIVER_Predict_Explain_Learn/References/NewsMultipleSymbols.md) (added when news restarts, via Massive). Resolved: daily explanations start from Date, with the affected company on the EXPLAINED_BY link; one fact may explain several companies/days (A2); no DailyCompanyMoveEvent. Open: final owner check (at S5), remaining design choices and [return checks](DriverWorkflow/DriverDataAndCodeIssues.md#return-measurements).
+  1. 🟡 EXPLAINED_BY: current design in [EXPLAINED_BY.md](DRIVER_Predict_Explain_Learn/References/EXPLAINED_BY.md), also drawing on [MultiTikrNews.md](DRIVER_Predict_Explain_Learn/Brainstorming/MultiTikrNews.md) (added when news restarts, via Massive). Resolved: daily explanations start from Date, with the affected company on the EXPLAINED_BY link; one fact may explain several companies/days (A2); no DailyCompanyMoveEvent. Open: final owner check (at S5), remaining design choices and [return checks](DriverWorkflow/DriverDataAndCodeIssues.md#return-measurements).
   2. 🟡 Test synonym checking and grouping before enabling `SAME_AS` (5.6, 7.1).
 
 # Driver rules
@@ -30,7 +30,7 @@ This file wins over every older document. For fact subjects, News and daily expl
 - 1.15 **History is add-only.** Never delete, re-key (give a new ID) or move (reassign to another Driver or label) a saved Driver or fact, not even to make history look cleaner. True duplicates are never merged: at most they get a reversible synonym link (`SAME_AS`).
 - 6.18 **Links and rename notes after saving.** Never delete a synonym link or company rename note. The owner may switch one off when evidence proves its original approval was wrong. Only the owner may restore it, and only if evidence proves it was switched off by mistake. Change only `active`. Every view, including a past view, follows only active joins and honors blocked synonym pairs (7.1). Original evidence, facts and recorded predictions stay intact.
   - A restored synonym must pass 7.1. A restored rename must pass 6.16, the only automatic switch-off.
-  - Other saved links cannot be deleted or switched off, with two exceptions. Latest EXPLAINED_BY judgments may be replaced or explicitly withdrawn (A2.2), and newer News versions remove obsolete source links under NewsMultipleSymbols.md. Neither exception deletes or re-keys Driver facts.
+  - Other saved links cannot be deleted or switched off, with two exceptions. Latest EXPLAINED_BY judgments may be replaced or explicitly withdrawn (A2.2), and newer News versions remove obsolete source links under MultiTikrNews.md. Neither exception deletes or re-keys Driver facts.
 - 6.20 **No background audit or repair.** No background process reviews or hides saved facts or Drivers, or adds same-meaning links. Normal saving follows 5.1. A Driver's name, type and frozen defining evidence never change (2.1, 2.2). A fact saved under the wrong Driver stays there. Checks before saving (sections 1–5) and the launch test (8.17) must stand on their own. When unsure, keep separate (1.12).
 - ⚠ **Wrong merges are the biggest known risk.** There is no general automatic check, even with XBRL. If two old names lead to one new name within the same company and rename kind, rule 6.16 switches both rename notes off.
 
@@ -205,7 +205,7 @@ flowchart LR
     class report,owner,referenced,callCompany,tracked,transcript,news existing
 ```
 
-News: count distinct tickers before filtering. One total, tracked → INFLUENCES; 2+ total with any tracked → MENTIONS per tracked company. None tracked → skip new ordinary feed stories; save selected original research. [Full News rules](DRIVER_Predict_Explain_Learn/References/NewsMultipleSymbols.md).
+News: count distinct tickers before filtering. One total, tracked → INFLUENCES; 2+ total with any tracked → MENTIONS per tracked company. None tracked → skip new ordinary feed stories; save selected original research. [Full News rules](DRIVER_Predict_Explain_Learn/Brainstorming/MultiTikrNews.md).
 
 ```mermaid
 %%{init: {"theme":"base","flowchart":{"curve":"linear","nodeSpacing":25,"rankSpacing":40,"htmlLabels":true},"themeVariables":{"fontFamily":"Arial","fontSize":"16px","lineColor":"#657487","edgeLabelBackground":"#ffffff"}}}%%
@@ -1165,7 +1165,7 @@ Approved design, switched off until its proofs pass. If it is ever switched on:
 - 8.11 Old Guidance data is evidence only: it is never converted, replayed or bridged into Driver facts, and never used to fill a history gap. Whether to accept a measured temporary history gap or wait for fresh Driver history is decided only when the old data is retired. A read with no Driver facts returns an empty result, never old Guidance data. Retiring the old Guidance system keeps a complete, restorable copy; only explicitly approved parts are removed.
 
 - 9.4 **8-K item numbers** are filing information. A supporting passage may identify its item in `source_location`. Cite the actual exhibit passage or cells when the item only points there (1.17). Use no separate item field on the fact. Item numbers may not create, merge, type, rank or route a Driver or fact. Reopen only for a named user with a testable need, never with a hand-written item map, meaning shortcut or second reader.
-- 9.5 **Target sources:** Reports, Transcripts and News; every channel must pass its certification before activation. The starting source/channel set and ongoing coverage remain to be agreed (10.1); other source formats are not automatically admitted. News saving, ticker links, edits, return updates, readers and activation prerequisites follow [NewsMultipleSymbols.md](DRIVER_Predict_Explain_Learn/References/NewsMultipleSymbols.md). Selected original research articles may be saved without tracked tickers; new ordinary feed stories without tracked tickers remain skipped. Research-found filings/calls retain their Report/Transcript types.
+- 9.5 **Target sources:** Reports, Transcripts and News; every channel must pass its certification before activation. The starting source/channel set and ongoing coverage remain to be agreed (10.1); other source formats are not automatically admitted. News saving, ticker links, edits, return updates, readers and activation prerequisites follow [MultiTikrNews.md](DRIVER_Predict_Explain_Learn/Brainstorming/MultiTikrNews.md). Selected original research articles may be saved without tracked tickers; new ordinary feed stories without tracked tickers remain skipped. Research-found filings/calls retain their Report/Transcript types.
 
 **Words used here** (from the original Word list)
 

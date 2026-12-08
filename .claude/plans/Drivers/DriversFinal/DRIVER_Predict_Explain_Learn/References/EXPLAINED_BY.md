@@ -127,7 +127,7 @@ These examples are illustrative, including company tickers that may not be in th
 
 **The affected company need not be mentioned in the source.** For example, `Date → EXPLAINED_BY {company_id: B} → DriverUpdate about A` is allowed when a supported reason connects A's event to B's daily price move. Reuse the same DriverUpdate and source; do not invent a source mention of B. A company tag alone does not establish an effect. This allowance requires no automatic search across competitors or suppliers.
 
-NewsMultipleSymbols.md's `INFLUENCES`/`MENTIONS` design describes source-company connections and measurements. It does not decide EXPLAINED_BY or resolve fact ownership. An explanation for a company does not require an existing source-return relationship to that company; its shorter source-specific returns may therefore be unavailable.
+MultiTikrNews.md's `INFLUENCES`/`MENTIONS` design describes source-company connections and measurements. It does not decide EXPLAINED_BY or resolve fact ownership. An explanation for a company does not require an existing source-return relationship to that company; its shorter source-specific returns may therefore be unavailable.
 
 **Remove “filing wins” for this daily design.** Good earnings and separate afternoon news can both matter. A filing's presence or later arrival must not suppress other supported daily explanations.
 
@@ -177,7 +177,7 @@ Before activation, test all four fact types and supported sources: different com
 
 ### 6.2 Research articles without tracked tickers — saving rule
 
-**Save an original published article or announcement explicitly selected as research evidence even when it has no tracked company tickers. New ordinary feed stories with no tracked tickers remain skipped. Newer versions of already saved stories still follow the edit rules, including when the last tracked ticker is removed.** This exception replaces the former blanket skip rule in [NewsMultipleSymbols.md](NewsMultipleSymbols.md); it is recorded in the plan, not implemented by this edit.
+**Save an original published article or announcement explicitly selected as research evidence even when it has no tracked company tickers. New ordinary feed stories with no tracked tickers remain skipped. Newer versions of already saved stories still follow the edit rules, including when the last tracked ticker is removed.** This exception replaces the former blanket skip rule in [MultiTikrNews.md](../Brainstorming/MultiTikrNews.md); it is recorded in the plan, not implemented by this edit.
 
 **Why:** evidence can explain a company's move without naming that company. A News node still represents one published article, whether found through the feed or research. Reuse its existing record when already identified; preserve original evidence and publication/version times. An AI explanation or search snippet cannot substitute for the source.
 
@@ -200,7 +200,7 @@ The remaining design choices here are significant-move settings and the detailed
 | Fact subject/ownership | Agreed in section 6.1: FOR_COMPANY for the subject, company in the fact ID, no stored subject property. Reconcile the named rules/contracts and verify implementation; no mandatory job count. |
 | Repeated reporting and explanation identity | Agreed in sections 5–6: separate source facts may coexist; the latest valid judgment replaces the same explanation key. Reconcile A2.2/A2.4 and remove live-over-backfill priority. Verify replacements, retries, withdrawals, delayed writes and decision-time filtering. |
 | Explanation versus prediction | Agreed below. Reconcile A2.5/1.14/7.6 with historical explanations seeing observed returns, while predictions use only information available at their decision time. |
-| Research-source admission | Saving rule settled in section 6.2 and NewsMultipleSymbols.md: selected original research evidence may have no tracked tickers; ordinary feed filtering remains. Implementation and validation are still required. |
+| Research-source admission | Saving rule settled in section 6.2 and MultiTikrNews.md: selected original research evidence may have no tracked tickers; ordinary feed filtering remains. Implementation and validation are still required. |
 | Final graph and contract alignment | Replace source/DCM daily targets and A2.7 filing suppression; preserve A2.8's source-backed facts rule. Align 3.12, A2.3, A2.7 and the active verdict contract, including company, reason, identity and change detection. |
 
 **Agreed replacement for A2.5:**

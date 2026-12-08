@@ -32,7 +32,7 @@ On November 21 the input accepted a blank public time and required a time zone f
 
 ### R5. Edited news (Entry 18)
 
-`bzNews_47218826`, `bzNews_50489449` and `bzNews_50957341` had one stored body each and daily ends matching `updated`. The last showed 3:29 AM EST and 4:06 PM EST on March 2, 2026. The window may be correct for the edit. Trace the cited version, schedule and return together. Test older, equal and newer updates, including equivalent times with different offsets. After replacement, the saved quote supports ordinary research. Earlier public availability needs separate proof. [News plan](../DRIVER_Predict_Explain_Learn/References/NewsMultipleSymbols.md)
+`bzNews_47218826`, `bzNews_50489449` and `bzNews_50957341` had one stored body each and daily ends matching `updated`. The last showed 3:29 AM EST and 4:06 PM EST on March 2, 2026. The window may be correct for the edit. Trace the cited version, schedule and return together. Test older, equal and newer updates, including equivalent times with different offsets. After replacement, the saved quote supports ordinary research. Earlier public availability needs separate proof. [News plan](../DRIVER_Predict_Explain_Learn/Brainstorming/MultiTikrNews.md)
 
 ### R6. Release exactly at the close
 

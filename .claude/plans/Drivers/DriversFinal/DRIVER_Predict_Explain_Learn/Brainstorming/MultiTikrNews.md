@@ -263,15 +263,14 @@ DriverCentralSystem.md
 - Section 8: add the DRIVER_RULES.md rules named in the next list (9.5, 8.16, 2.33, 3.9, 1.20, 1.21).
 
 Files not edited here: lines to hand to the owner
-- "Feed stories with no tracked ticker stay skipped" (against A1 and A5): DRIVER_RULES.md 9.5; EXPLAINED_BY.md 6.2 and its closing table; to-do item 5; NewsMultipleSymbols.md.
+- "Feed stories with no tracked ticker stay skipped" (against A1 and A5): DRIVER_RULES.md 9.5 and line 208; EXPLAINED_BY.md 6.2 and its closing table; to-do item 5.
 - "Relevant new sources update known Drivers, whether or not prices moved" (against A6 for news): DRIVER_RULES.md 8.16 and 2.33; EXPLAINED_BY.md section 1.
 - "Separate publications may each qualify even when they repeat the same claim" (against A8): DRIVER_LearnerPredictor.md, Predictor.
 - "Later sources ... add their own facts at their own public times" (against A8 for a repeat found in a news story): DRIVER_RULES.md 5.5.
 - "Keep a genuinely shared fact, such as one acquisition, once, without FOR_COMPANY" and its two table rows (against A3): EXPLAINED_BY.md. "An event limited to particular companies triggers only matching watchers the passage identifies as parties" (no longer needed): DRIVER_LearnerPredictor.md, Shared update. A3 also answers to-do 1.1 and 1.4.
 - DRIVER_RULES.md 3.9: start the sentence "After a successful check finds no unique owner, ..." with "For a Report or Transcript,".
-- DRIVER_RULES.md lines 5, 9, 33, 208 and 1168 point to NewsMultipleSymbols.md: update them when that file is retired.
 - "To an existing Company" and "never ... assigned a placeholder Company" (against A9): DRIVER_RULES.md 3.9. "Including a company absent from the catalogue", and the example that names MSFT: EXPLAINED_BY.md 6.1 and section 6. Covered companies: DRIVER_RULES.md 1.20 and 1.21.
-- The rule that saves a research article sits beside the skip rule in DRIVER_RULES.md 9.5, EXPLAINED_BY.md 6.2 and NewsMultipleSymbols.md ("Research exception"); keep it when the skip rule changes.
+- The rule that saves a research article sits beside the skip rule in DRIVER_RULES.md 9.5 and EXPLAINED_BY.md 6.2; keep it when the skip rule changes.
 - "Keep the existing ticker-based INFLUENCES/MENTIONS rules when applicable" (against A10): EXPLAINED_BY.md 6.2. A10 also answers to-do 7.1, 7.2 and the research questions of to-do item 5.
 - "An older source found late is processed as history at its own public time" (to settle with B14): DRIVER_RULES.md 8.16.
 - The Learner's instructions, not yet written (owner, 2026-12-06): when explaining a move, "always check the macro & sector state first". This is not a news rule and needs nothing built: the sector's, industry's and market's moves are stored and the Learner can read them. Evidence: E.
@@ -281,7 +280,7 @@ Files not edited here: lines to hand to the owner
 - DRIVER_RULES.md says nothing on saving a stock's price move as a fact (1.25 covers predictions only): add B15.
 - "Research that finds an SEC filing or company earnings call keeps the existing Report or Transcript type" now holds only for a document we hold; any other page is saved as a research article (A10): EXPLAINED_BY.md 6.2; DRIVER_RULES.md 9.5.
 - "Bulk historical news downloads remain outside this change" is no longer true (B6 replaced it): remove it from EXPLAINED_BY.md 6.2 and to-do item 5.
-- NewsMultipleSymbols.md stays untouched until every point has moved into the two design files. Then it is marked replaced.
+- NewsMultipleSymbols.md was retired on 2026-12-08 (owner): its points are in this file, and the links to it in DRIVER_RULES.md, EXPLAINED_BY.md, the to-do and two DriverWorkflow files now point here. Its text stays in Git history.
 
 D. Build before switch-on
 
@@ -311,7 +310,7 @@ D2. Before the watch check covers stories with no tracked company
 - Test, repeated before changing provider (B8): known releases (a Fed decision, an inflation or jobs figure) reach the watch check when they carry no ticker and when they carry only an untracked ticker such as SPY. None is missed; the delay is recorded.
 
 D3. Before facts are read from stories linked to several companies
-- Put the fact's company in the fact ID. For a company-specific fact, the company in its ID must match its FOR_COMPANY link. A shared fact has no company in its ID and no such link. No separate company-ID field is needed. Today: du:{source}:{driver}:{scope} (driver_reference/core/driver_ids.py:298).
+- Put the fact's company in the fact ID (DRIVER_RULES.md 3.2). For a company-specific fact, the company in its ID must match its FOR_COMPANY link. A shared fact has no company in its ID and no such link. No separate company-ID field is needed. Today: du:{source}:{driver}:{scope} (driver_reference/core/driver_ids.py:298).
 - Take the fiscal calendar from the fact's company. Today: from the source's company (driver_reference/core/driver_write_cli.py:420).
 - Let the fact writer read a news story as a source, with no company, one or several (also needed for D2 and D5). Today it reads filings only (driver_reference/core/driver_neo4j_adapter.py:1) and sets aside any source without exactly one company (driver_write_cli.py:423).
 - One job may read the whole story. A whole-story job is done only when every required company read is accounted for. If the work is split by company, each company has its own selection, lock, done mark and saved-result key, so one company's retry or result cannot block, overwrite or finish another's.
@@ -405,8 +404,8 @@ The Predictor or Learner can reuse the history or search for an original source 
 - **DCS, section 3.** Use the verified subject for the fact’s ID, fiscal period and financial or segment links. Save shared events once. Finding another company’s fact cannot complete that company’s work. Before enabling fact writing, verify ownership on real multi-company news. Equal quarterly figures from two issuers in one story require distinct IDs. [Fact ownership](../References/EXPLAINED_BY.md#61-minimal-fact-company-resolution--agreed)
 - **Filings and transcripts.** Read covered sources in full in live and in the [four-earnings-release replay window](DriverCreation.md). In earlier replay, check the reporting company’s watches and other companies’ watches about it, as they stood then. A qualifying trigger starts a full read.
 - **Workflow requests.** Verify the cited facts under [DCS section 4](DriverCentralSystem.md#4-what-the-dcs-does-with-a-workflows-request) in addition to any source reading already due.
-- **Rulebook and references.** In rule 3.9, require a single source owner only for Reports and Transcripts. Align rule 9.5, Picture D, `NewsMultipleSymbols`, `EXPLAINED_BY` section 6.2 and to-do item 5 with the feed rule above.
-- **[NewsMultipleSymbols, edits](../References/NewsMultipleSymbols.md#when-a-story-changes).** Exclude windows that ended before a ticker was added when measuring its reaction or triggering a call for that mention. Before release, verify Redis retains all feed tickers, company links survive missing sector, industry or price data, edits preserve valid returns and searches return each story once.
+- **Rulebook and references.** In rule 3.9, require a single source owner only for Reports and Transcripts. Align rule 9.5, Picture D, `EXPLAINED_BY` section 6.2 and to-do item 5 with the feed rule above.
+- **Edited stories (Fable section, B7 and D1).** Exclude windows that ended before a ticker was added when measuring its reaction or triggering a call for that mention. Before release, verify Redis retains all feed tickers, company links survive missing sector, industry or price data, edits preserve valid returns and searches return each story once.
 
 ### VISUALS FOR EXPLAINED_BY → DriverUpdate → Driver design
 

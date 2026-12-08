@@ -28,7 +28,7 @@ The owner confirmed items 1 and 2 in this order. The remaining order is proposed
 
   **Reviewer concern.** Rule 3.9 says News needs no owner, then says to skip extraction without a unique owner. Which sources require the check? Test two clear company subjects in one story.
 
-  [1.1](#11-company-links-when-a-source-names-several-companies) · [1.2](#12-company-history-without-for_company) · [1.3](#13-watchlist-triggers-without-for_company) · [1.4](#14-one-shared-fact-explaining-several-companies) · [1.5](#15-other-company-specific-links) · [N.2](#n2-using-date--company) · [N.3](#n3-company-specific-fact-extraction-stays-off-until) · [N.4](#n4-the-cross-source-design-) · [N.5](#n5-whose-fact-vs-whose-stock) | [Company and source examples](References/EXPLAINED_BY.md#6-source-and-company-examples-simple-retrieval) · [News extraction](References/NewsMultipleSymbols.md#reading)
+  [1.1](#11-company-links-when-a-source-names-several-companies) · [1.2](#12-company-history-without-for_company) · [1.3](#13-watchlist-triggers-without-for_company) · [1.4](#14-one-shared-fact-explaining-several-companies) · [1.5](#15-other-company-specific-links) · [N.2](#n2-using-date--company) · [N.3](#n3-company-specific-fact-extraction-stays-off-until) · [N.4](#n4-the-cross-source-design-) · [N.5](#n5-whose-fact-vs-whose-stock) | [Company and source examples](References/EXPLAINED_BY.md#6-source-and-company-examples-simple-retrieval) · [News extraction](Brainstorming/MultiTikrNews.md)
 
 - [ ] **3. What may each agent see, how does it get it, and by when?**
 
@@ -60,7 +60,7 @@ The owner confirmed items 1 and 2 in this order. The remaining order is proposed
 
   Tagged research currently uses the same News type and feed links. Should single-ticker research always use `MENTIONS`? Filings and transcripts retain their types. Selective historical retrieval is allowed. Bulk loading is outside this change. The notes describe multi-ticker stories as generally broad. Ticker counts and measured returns alone prove no cause. Each feed ticker link carries that company’s hourly, session and daily stock, sector, industry and market returns. The calculator selects sector and industry benchmarks by company. SPY is the market benchmark.
 
-  [7.1](#71-when-a-research-article-is-saved) · [7.2](#72-a-research-articles-company-links) · [N.1](#n1-multi-ticker-news-is-usually-generic) · [N.6](#n6-multi-company-stories-and-mentions) · [N.15](#n15-relative-returns-without-sector-and-market-links) · [N.17](#n17-news-type-) · [N.21](#n21-historical-backfilling) | [News link rules](References/NewsMultipleSymbols.md#design) · [Research exception](References/NewsMultipleSymbols.md#research-exception--no-tracked-tickers) · [Return calculator](../../../../../eventReturns/EventReturnsManager.py)
+  [7.1](#71-when-a-research-article-is-saved) · [7.2](#72-a-research-articles-company-links) · [N.1](#n1-multi-ticker-news-is-usually-generic) · [N.6](#n6-multi-company-stories-and-mentions) · [N.15](#n15-relative-returns-without-sector-and-market-links) · [N.17](#n17-news-type-) · [N.21](#n21-historical-backfilling) | [News link rules](Brainstorming/MultiTikrNews.md) · [Research exception](Brainstorming/MultiTikrNews.md) · [Return calculator](../../../../../eventReturns/EventReturnsManager.py)
 
 - [ ] **6. When a story changes, what survives and what could an earlier call see?**
 
@@ -68,7 +68,7 @@ The owner confirmed items 1 and 2 in this order. The remaining order is proposed
 
   A late price fills only a missing value for the same company/window and leaves the story and times alone. The checked records held the latest version. A saved quote and version reference can support research. Rule 7.6 requires proof that the exact version was public before the call’s cutoff. The news plan treats earlier wording and tickers as unverified if the earlier version was not saved. Is this “unverified” rule necessary and worth its cost? You prefer to save earlier versions only if essential. What is the least evidence that would establish what the call could see?
 
-  [7.3](#73-unintended-effects-of-story-edits) · [7.4](#74-whether-the-unverified-rule-is-worth-it) · [N.16](#n16-last-tracked-ticker-removed) | [Story edits](References/NewsMultipleSymbols.md#when-a-story-changes) · [Evidence for older edits](../DriverWorkflow/DriverDataAndCodeIssues.md#r5-edited-news-entry-18)
+  [7.3](#73-unintended-effects-of-story-edits) · [7.4](#74-whether-the-unverified-rule-is-worth-it) · [N.16](#n16-last-tracked-ticker-removed) | [Story edits](Brainstorming/MultiTikrNews.md) · [Evidence for older edits](../DriverWorkflow/DriverDataAndCodeIssues.md#r5-edited-news-entry-18)
 
 ## Price moves, calls and reviews
 
@@ -176,7 +176,7 @@ The owner confirmed items 1 and 2 in this order. The remaining order is proposed
 
   Hide unfinished stock and benchmark returns on both `INFLUENCES` and `MENTIONS`. Both safeguards omit `session_sector`, `session_industry` and `session_macro`. Include `MENTIONS` in existing readers, fix-up scripts and instructions. Similar-news searches must apply company, sector and time filters before ranking, preserve their current result limits and show ticker counts. Older Predictor and Learner readers see only the original link type.
 
-  [7.5](#75-replacing-benzinga) · [7.6](#76-time-zones-in-the-news-reader) · [N.18](#n18-the-look-ahead-check) · [N.19](#n19-the-overlapping-time-window) · [N.20](#n20-category-names-in-any-capitals) | [News checks](References/NewsMultipleSymbols.md#before-switching-on) · [Time parser](../../../../../benzinga/bz_news_schemas.py) · [News writer](../../../../../neograph/mixins/news.py) · [Time guard](../../../../hooks/pit_gate.py) · [Filter rules](../../../../filters/rules.json)
+  [7.5](#75-replacing-benzinga) · [7.6](#76-time-zones-in-the-news-reader) · [N.18](#n18-the-look-ahead-check) · [N.19](#n19-the-overlapping-time-window) · [N.20](#n20-category-names-in-any-capitals) | [News checks](Brainstorming/MultiTikrNews.md) · [Time parser](../../../../../benzinga/bz_news_schemas.py) · [News writer](../../../../../neograph/mixins/news.py) · [Time guard](../../../../hooks/pit_gate.py) · [Filter rules](../../../../filters/rules.json)
 
 - [ ] **18. Which document references are stale, and what work remains open?**
 
