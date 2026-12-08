@@ -12,7 +12,7 @@ Words
 - DCS = the Driver Central System (DriverCentralSystem.md). Only it saves facts.
 - Tracked company = one with a Company record in our database.
 - Outside company = a company with an Issuer record and no Company label (A9).
-- Research article = an article the Learner finds outside the feed and saves (A10). DriverCentralSystem.md says "outside article".
+- Research article = an original published page (an article, an announcement, a page of a filing or of an earnings call) that the Learner finds outside our database, selects as evidence and saves (A10). DriverCentralSystem.md says "outside article".
 - Linked = the story has an INFLUENCES or MENTIONS link to that company (A1).
 - Shared fact = a fact about no company, such as a Fed rate cut. It has no FOR_COMPANY link.
 - Watch = one entry on a company's watchlist (A4). Shared watch = a watch on a shared fact.
@@ -36,7 +36,7 @@ A1. Saving and linking a feed story [AGREED 2026-12-06]
 | 2 or more, at least 1 tracked | MENTIONS to each tracked company; no sector, industry or market links |
 | none tracked | saved only on a yes from the watch check (A5), with no company link |
 
-- Each company link holds up to 12 price numbers for that company, measured as today: stock, sector, industry and market, each hourly, session and daily. The daily one runs from close to close, so it can include a move from before the story.
+- Each company link holds up to 12 price numbers for that company, measured as today: stock, sector, industry and market, each hourly, session and daily. The daily one runs from close to close, so it can include a move from before the story. These numbers show what the price did. They do not prove the story caused it.
 - A missing number stays missing. It never replaces a good number and never blocks or removes a link.
 - A feed story that is not saved leaves one permanent line: its ID, time, headline, tickers and the Decider's answers.
 
@@ -120,7 +120,7 @@ A8. The repeat check [AGREED; one test pending]
 
 - Where: in the DCS, once for each fact that matches a watch, right after the fact is verified and before any company is called. It does not run for a fact that can start no call (A7, When). Example: 30 stories report one Fed cut and 300 companies watch it. That is 30 checks and 300 calls.
 - A repeat = a fact with the same Driver and company (or both shared) as an earlier saved fact, and with either the same event or the same number for the same period, and nothing added. "Earlier" = saved from a source that was public before this one. A changed number or another event is new. Next quarter's dividend at the same $0.32 is new.
-- A fact counts as a repeat only when an earlier saved fact matches, or the story itself says it is old ("as announced on June 4"). If it cannot be told, the call is still allowed.
+- A fact counts as a repeat only when an earlier saved fact matches, or the story itself says it is old ("as announced on June 4"). If it cannot be told, the call is still allowed. We haven't decided whether to also search the web when checking incoming news for repeats (owner, 2026-12-08).
 - A repeat starts no call.
 - The check is per fact. When one fact of a story is a repeat, the story's other facts are still checked on their own.
 - A repeat of a saved fact, found in a news story, is not saved again. Two exceptions: the rules require it beside another saved fact from that story (A6), or a workflow cites it from that story. A filing or transcript saves its own facts, as today.
@@ -142,14 +142,14 @@ A9. Outside companies [AGREED 2026-12-04 and 2026-12-05]
 
 A company with no Company record, such as Microsoft today. One rule for every kind of source.
 - Why: a fact about it can move a tracked company. "Microsoft raises its AI spending" moves Nvidia. Without this rule no fact, explanation, watch or call exists.
-- Known, not covered: when the Learner relies on a fact about it, the fact is saved under that company. Nothing is read routinely for it: no filings, transcripts, prices or calls.
+- Known, not covered: when the Learner relies on a fact about it, the fact is saved under that company. Nothing is read routinely for it: no filings, transcripts, prices or calls. A page of its own filing or earnings call that the Learner uses is a research article, unless we already hold that document (A10).
 - Which companies: only one that the fact's cited words name and that code finds on the SEC list of listed companies, by ticker and SEC number. The step that writes the fact names it; code looks it up and checks that the name or ticker is in the cited words; a nickname is decided by the check that runs before any fact is saved (DriverCentralSystem.md, section 3, step 6); unsure means not saved. No AI creates a company.
 - Record: every company has one permanent record with the label Issuer and a unique Issuer.id, its 10-digit SEC number. A covered company also carries the label Company on that record; an outside company carries Issuer only. Which stocks may be traded is decided by the active list (config/final_symbols.csv: 783 rows; 796 records carry Company), not by a label.
 - Saved about it: (a) the fact the Learner relies on, which alone makes the company known; (b) once it is known, a fact a saved Predictor call used (its item has request_link true, DriverCentralSystem.md); (c) a later fact that matches a watch about it; and with each, any companion the rules require (A6). No other fact about it is saved, no story links to it, and it gets no full read.
 - Next story: a story is also asked every watch about an outside company whose ticker is on the story's original ticker list. As in A5, a link to the watching company asks that watch too, and one Driver gets one question however many tickers match. A story with no tracked ticker is saved on a yes from such a watch, as on a yes from a shared watch (A1), with no company link.
 - Dates: the period rules (DRIVER_RULES.md 3.36 to 3.44) apply unchanged to the company a fact is about. An Issuer record stores fiscal_year_end_month and fiscal_year_end_day, as a Company record does, when the company's SEC profile gives them; without them a fact that needs a fiscal period is held (3.41). Where exact dates are required, that period is verified from evidence available at the time, or the fact is held (3.42, 3.43): the year-end alone can be days off.
 - Covering it later: the label Company and the time coverage starts are added once to its existing Issuer record, then the normal company setup runs. Its facts keep their IDs and watches about it keep matching. Links and price numbers of older stories stay as recorded. Its live predictions start when its setup replay has caught up; predictions on earlier history are recorded as replay (DriverCreation.md, Historical replay and reading).
-- Accepted losses: a private company (not on the list; a choice for now); a story the feed tags with neither the watching company nor the outside company; a fact found only in the outside company's own filing or earnings call; a fact whose exact fiscal dates cannot be verified; the first time an outside company moves a tracked one, when no watch exists yet.
+- Accepted losses: a private company (not on the list; a choice for now); a story the feed tags with neither the watching company nor the outside company; a fact whose exact fiscal dates cannot be verified; the first time an outside company moves a tracked one, when no watch exists yet.
 - Build: D4.
 
 A10. Research articles [AGREED 2026-12-04 and 2026-12-05]
@@ -159,6 +159,7 @@ A10. Research articles [AGREED 2026-12-04 and 2026-12-05]
 - The article has no company link, no INFLUENCES or MENTIONS link and no price numbers (B3): the shape of a feed story with no tracked ticker (A1).
 - Its facts follow A3 unchanged, each keeping the company it is about, none for a shared fact. A fact about a company that is not tracked: A9.
 - Both points hold whatever the article is about: a company, no company, or a company that is not tracked.
+- What can be a research article: any original published page the Learner uses, whatever it is about: a tracked company, an outside company or no company. A search result or an AI summary is never the source. A document we already hold is cited as it is, never saved again. Where a fact depends on who the company or the speaker is, that is verified from the page and the quoted passage, not from its address or cover page alone.
 - No check, no read: only its listed facts are saved (A6), so the article gets no watch check, no watch read and no full read. A watch that comes from tying one of its facts to a move (A4) is asked on later feed stories like any other (A5).
 - No call: its facts start no call, however fresh the article: they are saved from a source that has not just arrived (A7), so the repeat check (A8) is not run on them. Accepted: an event the feed never reports starts no call.
 - Source field: source = "learner_research", written once, means first saved by the Learner; empty means first saved by the feed. The field decides nothing by itself: the watch check and calls depend on how a story comes in.
@@ -199,11 +200,12 @@ B. Open [OPEN]
 6. Old multi-company stories [AGREED 2026-12-06]: brought in by re-running the existing backfill at go-live, after the new intake rules (D1) are built. No cutoff date and no new field. Flag any replay period that still has only single-company news. Once the watch check is ready (D2), save an old feed story with no tracked ticker only if it matches a watch active when the replay reaches that version.
 7. Edited stories [AGREED 2026-12-06]:
    - Versions: no earlier version of a story is stored. Its last-updated time is its version stamp, also for the first copy received; created stays the original publication time. In replay a saved story counts from the provider's last-updated time of the copy held, or from that copy's arrival time when it is known to be later (A10, Time). Example: a version stamped 10:05 and received at 10:07 is usable from 10:07. Live always uses the actual arrival.
-   - A changed version that arrives is handled as any arriving story (A1, A5 to A8). A fact already saved from the story is not saved again; any other watched fact must pass the usual repeat check (A8) before it starts a call. A changed version counts as its own source for the one-call limit (A7).
+   - A changed version that arrives is handled as any arriving story (A1, A5 to A8). A fact already saved from the story is not saved again; any other watched fact must pass the usual repeat check (A8) before it starts a call. A changed version counts as its own source for the one-call limit (A7). Still-valid work for a company is kept.
    - Edits and price windows: original publication sets the price windows. Companies tagged from the start keep their usual windows.
    - For a practice call (the call after a significant move), use the wording available at the decision being tested. If it is gone, reuse the saved call for that company and version in the same run, or skip that test. A price move can trigger a new practice call on an edit only if verified prices already available show that the qualifying move happened after the edit became available; otherwise only that practice call is skipped, with no extra price look-up. A fresh watched fact can still trigger a prediction as usual.
    - If an edit adds a tracked company, link it and check watches normally. Use a price window as a trigger for that company only if a dated copy shows the ticker was present by the window's start; a blank link time stays unknown. No new field, counter or change to company-link times. No confirmed case of an added company was found; how often it happens is unknown.
    - Links on an edit: when a newer, complete ticker list changes, the company, sector, industry and market links are updated together. A company that stays keeps its valid prices; its link changes name only when the full list goes from one ticker to several, or back. A removed company loses its link and that story's price numbers for it; a call already made stays and is graded. A story that loses its last tracked company stays saved, with no company link. A company that is added back follows the added-company point above. Accepted: after a company is removed, this story starts no practice call for it.
+   - Older, partial and repeated copies, and late prices: D1.
 8. Provider: it must give each story's full ticker list and edit times. Massive's documents list both; our key has no access yet. IBKR's documents show no ticker list. It must also deliver stories with no ticker and stories with only an untracked ticker (test: D2). With Massive, a story's ID is built from benzinga_id, so that it equals the saved ID (bzNews_ plus the story number). A story fetched again then lands on its saved record and is not saved twice. To confirm on real data [owner, 2026-12-06]. Verify on Massive's live feed that ticker lists are complete, edits keep the same story ID with a later update time, and both untracked-only and tickerless stories reach the watch check. Measure the delay from publication to that check for one known tickerless release [owner, 2026-12-06].
 9. Which Drivers a company watches [AGREED 2026-12-06]:
    - Save every supported Learner explanation, whether the move was big or small. Each identifies a candidate watch for the company whose stock moved. The watch covers a specific Driver and the company the fact is about. A shared fact is about no company (A4).
@@ -257,6 +259,7 @@ DriverCentralSystem.md
 - Section 6: "After saving" becomes A7 and A8. "Shared facts" becomes A3 "A shared fact is saved once" and "A fact about named companies", with a pointer to A5. "Repeats" becomes A8. "Which sources": news is decided (A5, A6); keep the line for old history only.
 - Words, and a new short section after section 4: A9, all but "Next story".
 - Section 1, Learner ("it first saves that article as a source"): point to A10.
+- Shared instruction for workflow prompts ("For a filing or amendment, use its own SEC filing ID"): add "Cite the ID of the record actually used." A filing page saved as research is cited by its research record's ID (A10).
 - Section 8: add the DRIVER_RULES.md rules named in the next list (9.5, 8.16, 2.33, 3.9, 1.20, 1.21).
 
 Files not edited here: lines to hand to the owner
@@ -276,6 +279,8 @@ Files not edited here: lines to hand to the owner
 - Watches only from a "qualifying close-to-close move" (against B9: any explained move; the two scores decide): DRIVER_LearnerPredictor.md, Predictor. B9 also answers to-do item 9; with A4 and A7 it answers to-do 4.6.
 - DRIVER_RULES.md 3.53, last sentence ("Causes the Learner guesses are kept elsewhere, marked as guesses"): say where they are kept, "in the Learner's own explanation" (B10).
 - DRIVER_RULES.md says nothing on saving a stock's price move as a fact (1.25 covers predictions only): add B15.
+- "Research that finds an SEC filing or company earnings call keeps the existing Report or Transcript type" now holds only for a document we hold; any other page is saved as a research article (A10): EXPLAINED_BY.md 6.2; DRIVER_RULES.md 9.5.
+- "Bulk historical news downloads remain outside this change" is no longer true (B6 replaced it): remove it from EXPLAINED_BY.md 6.2 and to-do item 5.
 - NewsMultipleSymbols.md stays untouched until every point has moved into the two design files. Then it is marked replaced.
 
 D. Build before switch-on
@@ -285,18 +290,18 @@ Test cases: two companies' equal numbers; a shared fact; an unclear company; two
 
 D1. Before links go live
 - Stop dropping stories with 2 or more tickers (config/feature_flags.py:105, REJECT_MULTIPLE_SYMBOLS).
-- Save the feed's full ticker list on the story. Today it is cut to tracked tickers first (redisDB/BaseProcessor.py:180).
+- Save the feed's full ticker list in `symbols` before filtering out untracked tickers. Today it is cut to tracked tickers first (redisDB/BaseProcessor.py:180).
 - Name the link by the ticker count. Add MENTIONS to the link names in code (XBRL/xbrl_core.py:153 has only INFLUENCES). The link writer also types the name itself: neograph/mixins/utility.py:414 (company), 424, 441 and 458 (sector, industry, market).
 - Keep a company's link when its sector, industry or a price number is missing. Today a missing sector or industry skips the company (neograph/mixins/utility.py:213); a missing price number does not.
 - On an edit that changes the ticker list, fix the links in the same step. Today links are only added.
-- An edit is recognised when a copy of a saved story arrives with a later updated time and a different title, text or ticker list, never by the gap between a story's two time stamps.
+- An edit is recognised when a copy of a saved story arrives with a later updated time and a different title, text or ticker list, never by the gap between a story's two time stamps. An older, partial or repeated copy leaves the saved story unchanged.
 - A link added by an edit is not stamped with the story's first time. Its time stays blank.
-- A late price fills numbers only on a link that still exists. Today the link writer creates the link if it is missing (neograph/Neo4jManager.py:1075).
+- A late price fills numbers only on a link that still exists. It fills only a missing number for the same company and window, also after an edit, and never changes the story's text, ticker list or times. Today the link writer creates the link if it is missing (neograph/Neo4jManager.py:1075).
 - A link that changes name keeps its price numbers.
-- Massive reader: story ID = bzNews_ plus benzinga_id (B8). Test: a story already saved is matched, not saved twice.
+- Massive reader: story ID = bzNews_ plus benzinga_id (B8). `published` maps to created and `last_updated` to updated. Keep the time-zone offset when reading: today an ISO time is relabelled as UTC, not converted (benzinga/bz_news_schemas.py:307-308). Overlap successive checks to catch edits; an edit outside the overlap can still be missed (accepted). Match category names regardless of capitals. Tests: a story already saved is matched, not saved twice; the same moment given with two different offsets gives the same saved time.
 - Compare a story's versions by real time, with time zones. Today they are compared as text (neograph/mixins/news.py:298).
-- Searches: use both link names, filter before picking the top results, return a story once.
-- Look-ahead guard (it hides future prices from predictions): block the 3 fields it misses (session_sector, session_industry, session_macro) in .claude/hooks/pit_gate.py and .claude/filters/rules.json. Its instruction text (.claude/skills/pit-envelope/SKILL.md, Forbidden Keys) needs the same 3 fields, and MENTIONS beside INFLUENCES. The two guard files hold no link names.
+- Similar-news searches (the `neo4j-vector-search` agent, and any Python searches still used): use both link names, filter by company, sector and time before ranking, keep each search's result limit, return a story once, and show the story's ticker count as context only. Count distinct tickers from the feed's full `symbols` list, including untracked tickers.
+- Look-ahead guard (it hides future prices from predictions). On both link types, a return stays hidden until its own window has ended. Block the 3 fields it misses (session_sector, session_industry, session_macro) in .claude/hooks/pit_gate.py and .claude/filters/rules.json. Its instruction text (.claude/skills/pit-envelope/SKILL.md, Forbidden Keys) needs the same 3 fields, and MENTIONS beside INFLUENCES. The two guard files hold no link names.
 - Fix-up scripts and docs that assume one company per story: add MENTIONS.
 
 D2. Before the watch check covers stories with no tracked company
@@ -306,9 +311,10 @@ D2. Before the watch check covers stories with no tracked company
 - Test, repeated before changing provider (B8): known releases (a Fed decision, an inflation or jobs figure) reach the watch check when they carry no ticker and when they carry only an untracked ticker such as SPY. None is missed; the delay is recorded.
 
 D3. Before facts are read from stories linked to several companies
-- Put the fact's company in the fact ID. Today: du:{source}:{driver}:{scope} (driver_reference/core/driver_ids.py:298).
+- Put the fact's company in the fact ID. For a company-specific fact, the company in its ID must match its FOR_COMPANY link. A shared fact has no company in its ID and no such link. No separate company-ID field is needed. Today: du:{source}:{driver}:{scope} (driver_reference/core/driver_ids.py:298).
 - Take the fiscal calendar from the fact's company. Today: from the source's company (driver_reference/core/driver_write_cli.py:420).
 - Let the fact writer read a news story as a source, with no company, one or several (also needed for D2 and D5). Today it reads filings only (driver_reference/core/driver_neo4j_adapter.py:1) and sets aside any source without exactly one company (driver_write_cli.py:423).
+- One job may read the whole story. A whole-story job is done only when every required company read is accounted for. If the work is split by company, each company has its own selection, lock, done mark and saved-result key, so one company's retry or result cannot block, overwrite or finish another's.
 - Done marks: one per company for a full read; one per story and Driver for a watch read, which never marks the story as fully read (DRIVER_RULES.md 8.14).
 - Two equal deals in one story stay two facts: where each stands in the text is part of its ID.
 - Lookups: before saving, whether the fact matches a watch (watch read) or its Driver is known for its company (full read); after saving a fact from a source that has just arrived, which companies watch it (A7).
@@ -326,12 +332,13 @@ D5. Before the Learner saves a research article (A10)
 - A small writer of its own. The feed path refuses a story with no ticker (benzinga/bz_news_schemas.py:56) and drops one with no tracked ticker (redisDB/BaseProcessor.py:166).
 - New field source on a News record: "learner_research", written once. Empty means first saved by the feed, so the 348,670 saved stories need no change.
 - Look up the URL first. ID of a new record: the feed's own ID when the address shows the story number; otherwise from the URL; otherwise from the saved text.
+- Before saving, look up whether we already hold the document: by its address; for an sec.gov address by its SEC filing ID; for an earnings call by its call ID (ticker and call time).
 - Publication time: copied by code from the fetched page, and only when the page gives an exact time with a time zone; no AI supplies it. A day with no time is never turned into a clock time (today benzinga/bz_news_schemas.py:295 makes it midnight UTC); the day stays in the article's own wording.
 - Let a verified fact be saved with an empty time (today refused: driver_reference/core/driver_write_cli.py:1051).
 - Open: who fetches the page and its date. It belongs with the to-do on who does the web search.
-- Tests: the Learner saves story N and the feed later delivers N, giving one record; an address with no story number, giving two copies; on delivery, a fact the Learner did not list can still start a call; Massive's benzinga_id equals the number in the address, on real data.
+- Tests: the Learner saves story N and the feed later delivers N, giving one record; an address with no story number, giving two copies; on delivery, a fact the Learner did not list can still start a call; Massive's benzinga_id equals the number in the address, on real data; a page of an outside company's filing is saved as a research article and its fact is saved under that company; a filing we hold is not saved again; an earnings call we already hold is recognised by its call ID and not saved again; on a saved page of an earnings call the cited passage is reopened and the speaker is checked, and an analyst's question is not saved as the company's statement.
 
-Not affected by these builds: single-ticker stories keep their link and their return formulas; filings and transcripts are saved, linked and priced as today; prices by date; tagged filing data; old guidance. 144 filings already link to two companies. Searches across all news must follow MENTIONS too (D1). The watch, call and repeat rules (A4 to A8) apply to feed stories, filings and transcripts, not to a research article (A10).
+Not affected by these builds: single-ticker stories keep their link and their return formulas; filings and transcripts are saved, linked and priced as today; prices by date; tagged filing data; old guidance. 144 filings already link to two companies. Searches across all news must follow MENTIONS too (D1). The old Predictor and Learner readers do not see MENTIONS until their rewrite. The watch, call and repeat rules (A4 to A8) apply to feed stories, filings and transcripts, not to a research article (A10).
 
 E. Evidence (measured; record in brackets)
 
