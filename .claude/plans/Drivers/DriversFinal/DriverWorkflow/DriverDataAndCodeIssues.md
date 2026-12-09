@@ -4,7 +4,7 @@ The [current Driver rules](../DRIVER_RULES.md) govern. The entries retain the or
 
 ## Return measurements
 
-R1–R8 are open. Before returns trigger research or grade a prediction, verify the measurements or exclude them (rule 10.1). Use the **Which Date a judgment explains** table for publication boundaries. Rules A2.7 and 7.6 govern daily returns and proof of publication. [Daily explanation plan](../DRIVER_Predict_Explain_Learn/References/EXPLAINED_BY.md)
+R1–R9 are open. Before returns trigger research or grade a prediction, verify the measurements or exclude them (rule 10.1). Use the **Which Date a judgment explains** table for publication boundaries. Rules A2.7 and 7.6 govern daily returns and proof of publication. [Daily explanation plan](../DRIVER_Predict_Explain_Learn/References/EXPLAINED_BY.md)
 
 ### R1. Early closes
 
@@ -45,6 +45,19 @@ Of 655,858 company price records, 649,552 timestamps matched the regular close. 
 ### R8. Missing or unusable values
 
 The full source inventory found five nonfinite daily returns (one News and four Reports) and one list-valued Report hourly return. `_norm_ret` takes the first list element and checks for NaN. Exercise each consumer with a missing value, list, NaN, infinity, zero and a valid nonzero return. Exclude unusable values from numerical comparisons and retain their unknown status.
+
+### R9. The trading day changed on December 6, 2026
+
+Since December 6, 2026 US stocks also trade from 9 PM to 4 AM Eastern, Sunday to Thursday nights, and Massive changed its daily bars to match. Checked on December 9, 2026 with NVDA and the project's own price key:
+
+- **All-stocks daily bars** (`get_grouped_daily_aggs`, read by `get_daily_market_summary`): the time stamp moved from 4 PM to 8 PM Eastern. December 4 came back stamped 4 PM; December 7 and 8 came back stamped 8 PM. The prices are still regular-hours prices: the December 7 bar opened at 129.68 with a high of 132.46, while the night before traded between 135 and 138.
+- **One stock's daily bars** (`/v2/aggs/ticker/.../range/1/day`): the time stamp moved from midnight to 9 PM Eastern the evening before. Massive's documents say a request date now covers 9 PM the evening before to 8 PM.
+- **Day label:** the daily writer links each price to the Date it asked for, so the day stays right (`neograph/Neo4jInitializer.py:1138`). It saves the stamp as `HAS_PRICE.timestamp`.
+- **Who reads that stamp:** the earnings workflow treats it as the time the day's price became known (`_is_price_pit_safe` in `scripts/earnings/builders/inter_quarter_context.py`). With an 8 PM stamp it would hide the 4 PM close from every decision made between 4 PM and 8 PM. That errs on the safe side, but 5,785 of 11,065 earnings releases arrived after the close. Saved prices end on April 27, 2026, so nothing is affected yet.
+- **Night prices:** `utils/market_session.py` treats 8 PM to 4 AM as closed. On the first night Massive's bars showed a price in 7 of 7 night hours for NVDA, 4 of 7 for FCX and none for NOG. The IBKR paper connection returned NVDA hourly prices only from 4 AM to 8 PM; the reason is unknown.
+- **Our key:** 1-minute bars work. 1-second bars and single trades return HTTP 403. `get_last_trade` reads 1-second bars.
+
+Before daily prices are loaded for December 7, 2026 or later, decide which time the saved stamp should carry, and test the earnings check with a decision at 4:05 PM. Whether Driver calls use the night session is open ([F4](../DRIVER_Predict_Explain_Learn/Brainstorming/MultiTikrNews.md)).
 
 ### November 13 audit baselines
 

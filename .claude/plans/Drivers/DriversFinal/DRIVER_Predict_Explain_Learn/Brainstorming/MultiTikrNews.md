@@ -11,6 +11,7 @@ Words
 - Fact = one DriverUpdate.
 - DCS = the Driver Central System (DriverCentralSystem.md). Only it saves facts.
 - Call = one prediction by the Predictor: buy, sell or no trade (DriverCentralSystem.md, Words). It is not an earnings call.
+- A call's history = live history, plus, in a replay, that replay's own earlier steps (F3).
 - Tracked company = one with a Company record in our database.
 - Outside company = a company with an Issuer record and no Company label (A9).
 - Research article = an original published page (an article, an announcement, a page of a filing or of an earnings call) that the Learner finds outside our database, selects as evidence and saves (A10). DriverCentralSystem.md says "outside article".
@@ -175,7 +176,7 @@ A10. Research articles [AGREED 2026-12-04 and 2026-12-05]
 - Repeats under the Time rule: once a Learner's fact is available, even with an empty time, a story published after that moment, adding nothing, is a repeat (A8); for an earlier decision the fact shows nothing, and the usual check still runs. Accepted: a fact the Learner saves just before the feed's first story on that event makes that story a repeat.
 - Publication time: kept only as the article shows it: an exact time with its zone, or none; a fact with an empty time is saved, explains and makes its watch, and is left out where the order of events decides (DRIVER_RULES.md 7.5, 7.6); for repeats, the point above applies.
 - Replay: an article found today can explain an old move; its use by later replayed days is open (B14).
-- Build: D5. Open: B14 and D5's open point.
+- Build: D5. Open: B14.
 
 No price numbers on a research article [AGREED 2026-12-04]
 
@@ -228,6 +229,7 @@ B. Open [OPEN]
 14. Research inside a replay (owner, 2026-12-05). A replay's Learner explains an old move with an article it finds on today's web. The fact and explanation are saved. The watch applies live if this replay is used to build the company's live history. Open: may later replayed days use them? Today's rule: only if the article is proven public by then (DRIVER_RULES.md 7.6, A2.5). A copy found today can qualify if it shows what the article already said before the replayed review. Owner: it must work, or history fills too slowly; he will test whether Perplexity or another search service can establish that reliably. Check the facts and figures against the original and verify that the cited wording was public before each replayed review that uses it.
 15. A stock's price move is never saved as a fact [AGREED 2026-12-06]: not the company's own, not another company's. How: the DCS refuses it when a fact is saved, under a new Driver or an existing one; the workflows' shared instruction tells them to cite any supported event or result instead, and to leave the cause open when it is unknown. An event that a price triggers (a delisting notice, a buyback) is saved as its own fact. This rule is only about how a stock traded. It does not touch a price that is part of an event (a share sale, buyback or takeover price), an analyst's price target, or market-wide prices that are Drivers (oil price, the Fed funds rate, DRIVER_RULES.md 3.41). Accepted: a peer's price move alone cannot create a watch.
 16. News as a trigger without a matching watch [OPEN]. Could one extra Decider question per incoming story spot news likely to move a stock and start a call? Any such call would require a fresh, verified fact (A8). The existing triggers would still run independently. See E for the tests.
+17. The night session [OPEN]. Should calls also use it? US stocks trade from 9 PM to 4 AM Eastern since 2026-12-06, and our calendar treats those hours as closed. The question and what is known: F4.
 
 C. Where each rule goes at the end
 
@@ -239,6 +241,7 @@ DriverCreation.md
 - Terms, "Significant move": replace "> threshold" with "of at least 2.5 percentage points (not final)" and point to F1.
 - Ways 2a, 2b and 2d, "actual prediction": point to F2, "Actual".
 - Way 3, Learner run: outside search is allowed whenever the Learner needs context, not only when no saved source explains the move (F3).
+- Speed, "Grading": point to F4.
 - After Ground rules, new block "News and companies": A1.
 - Ground rules, "Every source has returns": add "A story linked to several companies carries one set per company."
 - Ground rules, "One call per source and company": replace "A story naming two companies gets one call per company." with A7 "Who", from "A company gets a call" to the end.
@@ -269,6 +272,7 @@ DriverCentralSystem.md
 - Section 1, Learner ("it first saves that article as a source"): point to A10.
 - Shared instruction for workflow prompts ("For a filing or amendment, use its own SEC filing ID"): add "Cite the ID of the record actually used." A filing page saved as research is cited by its research record's ID (A10).
 - Section 6, "Workflow explanations": the Predictor's reason is stored on the call's record (F2); the Learner's half stays open. "Requests", proof of what the Predictor saw: the IDs of the facts shown are on the call's record (F2); proof that a quoted passage was shown stays open.
+- Section 4, the Learner link bullet, after the fields the link stores: add "Code sends the review's fixed evidence cutoff once alongside its fact list. The DCS keeps them together and copies that cutoff onto each daily explanation it creates or corrects. If processing resumes later, it uses the original cutoff. If the cutoff is missing or invalid, it saves any verified facts and leaves explanations unchanged." (F3)
 - Section 8: add the DRIVER_RULES.md rules named in the next list (9.5, 8.16, 2.33, 3.9, 1.20, 1.21).
 
 Files not edited here: lines to hand to the owner
@@ -287,6 +291,7 @@ Files not edited here: lines to hand to the owner
 - Watches only from a "qualifying close-to-close move" (against B9: any explained move; the two scores decide): DRIVER_LearnerPredictor.md, Predictor. B9 also answers to-do item 9; with A4 and A7 it answers to-do 4.6.
 - DRIVER_RULES.md 3.53, last sentence ("Causes the Learner guesses are kept elsewhere, marked as guesses"): say where they are kept, "in the Learner's own explanation" (B10).
 - DRIVER_RULES.md says nothing on saving a stock's price move as a fact (1.25 covers predictions only): add B15.
+- DRIVER_RULES.md A2.3 and the `EXPLAINED_BY` row of its relationship table (line 379), and EXPLAINED_BY.md section 5: add `evidence_cutoff` beside `created` (F3).
 - "Research that finds an SEC filing or company earnings call keeps the existing Report or Transcript type" now holds only for a document we hold; any other page is saved as a research article (A10): EXPLAINED_BY.md 6.2; DRIVER_RULES.md 9.5.
 - "Bulk historical news downloads remain outside this change" is no longer true (B6 replaced it): remove it from EXPLAINED_BY.md 6.2 and to-do item 5.
 - NewsMultipleSymbols.md was retired on 2026-12-08 (owner): its points are in this file, and the links to it in DRIVER_RULES.md, EXPLAINED_BY.md, the to-do and two DriverWorkflow files now point here. Its text stays in Git history.
@@ -345,12 +350,20 @@ D5. Before the Learner saves a research article (A10)
 - Before saving, look up whether we already hold the document: by its address; for an sec.gov address by its SEC filing ID; for an earnings call by its call ID (ticker and call time).
 - Publication time: copied by code from the fetched page, and only when the page gives an exact time with a time zone; no AI supplies it. A day with no time is never turned into a clock time (today benzinga/bz_news_schemas.py:295 makes it midnight UTC); the day stays in the article's own wording.
 - Let a verified fact be saved with an empty time (today refused: driver_reference/core/driver_write_cli.py:1051).
-- It remains open who searches the web and who fetches the original page and its date, including when the Predictor or Learner needs to verify when a fact became public. Use the timing rules in A10 and B14.
+- The Learner searches the web and picks the page (F3). Code downloads that page and saves its text; the Learner never types the text in. A page code cannot download is not saved, so no fact is saved from it. Use the timing rules in A10 and B14.
 - Tests: the Learner saves story N and the feed later delivers N, giving one record; an address with no story number, giving two copies; on delivery, a fact the Learner did not list can still start a call; Massive's benzinga_id equals the number in the address, on real data; a page of an outside company's filing is saved as a research article and its fact is saved under that company; a filing we hold is not saved again; an earnings call we already hold is recognised by its call ID and not saved again; on a saved page of an earnings call the cited passage is reopened and the speaker is checked, and an analyst's question is not saved as the company's statement.
 
 D6. Before the Driver Learner runs (F3)
 
-- Evidence cutoff (F3): the Driver Learner sets it when a live review starts. The separate earnings workflow stays as it is: its checker requires a blank live cutoff (scripts/earnings/validate_learning.py).
+- Evidence cutoff (F3): the Driver Learner sets it when a live review starts. The separate earnings workflow stays as it is: its checker requires a blank live cutoff (scripts/earnings/validate_learning.py). Test: a replay review uses evidence through Tuesday's close. Its second explanation is saved on Thursday after a restart. Both carry Tuesday's close as their cutoff. A request with no cutoff saves its verified facts and changes no explanation.
+
+D7. Before calls are scored (F4)
+
+- Price sources (owner, 2026-12-09): IBKR for live prices, Massive's 15-minute-delayed plan for history. The delay does not matter for scoring, which runs after the window ends.
+- New price look-up: the first verified tradable price strictly after a time and before the window's end. Today's look-up only searches backward from a time (eventReturns/polygonClass.py, get_last_trade); keep it for the end price. Both read 1-second price bars, so the Massive plan must include them (our key today does not).
+- Fix the window ends on early-close days first. For a 3 PM call on 2023-11-24 the code put all three ends before the call (hour 4 to 5 AM, session 9:35 AM, day 1 PM, the same day); the calendar's first close after the call was Monday 4 PM (DriverDataAndCodeIssues.md, R1).
+- Night session, only if the owner says yes (F4): the calendar code to change is utils/market_session.py. Massive carries the night trades (tested on our key). Our IBKR paper connection returned prices only from 4 AM to 8 PM; the reason is not known, and any IBKR software change belongs to the IBKR maintenance task. The cost of live night prices from IBKR is not known. Massive's daily bars also changed their time stamps on 2026-12-07 (DriverDataAndCodeIssues.md, R9).
+- Tests: a call at 3:30 PM and one after the close; a zero return; missing prices; an early-close day; a first price that comes after the end (ungraded); a call saved after a session boundary, so its saved end differs from the ends shown; the count of ungraded calls by window and time of day.
 
 Not affected by these builds: single-ticker stories keep their link and their return formulas; filings and transcripts are saved, linked and priced as today; prices by date; tagged filing data; old guidance. 144 filings already link to two companies. Searches across all news must follow MENTIONS too (D1). The old Predictor and Learner readers do not see MENTIONS until their rewrite. The watch, call and repeat rules (A4 to A8) apply to feed stories, filings and transcripts, not to a research article (A10).
 
@@ -372,6 +385,9 @@ E. Evidence (measured; record in brackets)
 - Added companies (B7): no case found. No saved story links to several companies; of 180 recent stories in the queue store, 1 is held in two versions, with the same ticker; in the old feed log no story's ticker list differed between copies. Intake rejected every message with several tickers, so an added ticker could not have left a trace. [live database; queue store; benzinga/benzinga_news_errors.log; 2026-12-06]
 - No-ticker stories (B13): of the 24 distinct no-ticker headlines in benzinga/benzinga_news_errors.log (2025-01-23 and 01-24), 2 were market facts (an EIA weekly number, a Bank of Japan rate rise); the rest were commentary, politics, opinion, crypto and 2 test posts.
 - **Fed delivery check (D2).** The Fed held rates at 2 p.m. EDT on May 7, 2025. None of the 21 saved stories from 1:30 to 2:30 p.m. EDT mentioned the Fed or FOMC in the headline, teaser or body. Massive's news endpoint returned HTTP 403 for our key on December 3, 2026. Raw coverage and delay remained unverified. Massive lists tickers, channels and tags as optional. [Fed announcement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm) · [Massive news fields](https://massive.com/docs/rest/partners/benzinga/news)
+- When sources arrive (F4): 98% of earnings releases (10,865 of 11,065 8-Ks with Item 2.02) and 76% of earnings calls (7,280 of 9,608, by call start) fall outside regular hours; so do 53% of story links (186,486 of 348,669). This shows when news arrives, not when a move ends. [live database, 2026-12-09]
+- Thin hours (F4): the saved hourly return is exactly zero for 20% to 25% of earnings releases before the open or after the close, for 48 of the 66 that arrived in closed hours, and for 1% in regular hours; for about 30% of story links outside regular hours (0.9% inside). The session return is zero for under 1% everywhere. A zero is a sign of no usable price, not proof: price bars leave out trades that cannot set a price. [live database, 2026-12-09] · [Massive on bars outside regular hours](https://massive.com/knowledge-base/article/market-data-outside-of-normal-hours)
+- Night session (F4): US stocks trade from 9 PM to 4 AM Eastern, Sunday to Thursday nights, since 2026-12-06; IBKR announced routing to it on 2026-12-07 (read through news summaries; IBKR's own pages refuse automated readers). On the first night Massive's hourly bars showed a price in 7 of 7 night hours for NVDA, 4 of 7 for FCX and none for NOG. Our IBKR paper connection returned NVDA prices only from 4 AM to 8 PM. One night, three stocks. [Massive key and IBKR paper connection, 2026-12-09] · [Exchange hours](https://www.cnbc.com/2026/12/06/nasdaq-nyse-arca-23-5-trading.html) · [IBKR's announcement](https://www.interactivebrokers.com/en/general/about/mediaRelations/12-7-26.php)
 
 F. Predictor and Learner rules for all sources
 
@@ -412,6 +428,17 @@ F3. What the Predictor and the Learner may see, and by when [AGREED 2026-12-09]
 - A call may use a review or a daily explanation only if it is in the call's history and its evidence cutoff is at or before the call's input cutoff. For a watch (A4), apply both tests to its explanation at the time the source is checked.
 - A past return or a past call's result may be shown to a call only if its window had ended, and its verified prices were available, by the call's input cutoff.
 - A call may use earlier calls, results, reviews and explanations available in live history by its input cutoff. Live history comes from live runs and replays chosen at launch to build it. Replay and practice calls use their simulated cutoff. A replay may also use its own earlier completed steps. For each explanation, a test replay's latest eligible judgment or withdrawal takes effect only within that replay.
+
+F4. How a call is scored [AGREED 2026-12-09 in part; the night session is OPEN; the rest of Todo.md item 4 is still to come]
+
+- OPEN (the owner has not decided): should calls also use the night session? Since 2026-12-06 US stocks trade from 9 PM to 4 AM Eastern, Sunday to Thursday nights, and IBKR offers it. Our calendar treats 8 PM to 4 AM as closed. Spot check of the first night: NVDA had a usable price in all 7 night hours, FCX in 4, NOG in none (E).
+- Trading hours: use the same trading hours to show and to score windows for that stock and date, in live and replay. Today they are 4 AM to 8 PM Eastern on trading days, so a call can get in and out before the open and after the close, not only in regular hours (9:30 AM to 4 PM). Why: 98% of earnings releases arrive outside regular hours (E).
+- The three windows, as the existing window code works them out (eventReturns/EventReturnsManager.py): an hour is the next 60 minutes, counted from the next 4 AM when the call is made in closed hours. A session runs to the regular close when the call is made in regular hours, otherwise to 5 minutes after the next regular open. A day runs to the first regular market close after the decision. In regular hours the session and the day end together.
+- Before the Predictor picks: show it when the hour, session and day would end if it decided now. Tell it that outside regular hours an hour can pass without a verifiable price, and that a call with no verified entry before its end stays ungraded.
+- The end: use the call's decision time (F2) to find and verify the end of its chosen hour, session or day (checks: DRIVER_RULES.md 10.1).
+- The score: score the call from the stock's first verified tradable price strictly after the decision and before that end to its verified end price. If the window or either price cannot be verified, leave the call ungraded. A source's saved return measures only the source's own window.
+- The win (owner, 2026-12-09): a buy wins if the call's saved return (F2) is above zero, a sell if it is below. Zero wins neither. This is the stock's own move, not its move against the market: a buy on a stock up 1% while the S&P 500 is up 4% still wins. Only the significant-move test compares with the S&P 500 (F1).
+- Still to carry over (Todo.md item 4; DRIVER_LearnerPredictor.md, Grading): a no-trade call, and which calls count.
 
 ### VISUALS FOR EXPLAINED_BY → DriverUpdate → Driver design
 
