@@ -238,6 +238,7 @@ DriverCreation.md
 - Terms, "Watchlisted Driver", and open question 6: point to B9 (when a watch is active).
 - Terms, "Significant move": replace "> threshold" with "of at least 2.5 percentage points (not final)" and point to F1.
 - Ways 2a, 2b and 2d, "actual prediction": point to F2, "Actual".
+- Way 3, Learner run: outside search is allowed whenever the Learner needs context, not only when no saved source explains the move (F3).
 - After Ground rules, new block "News and companies": A1.
 - Ground rules, "Every source has returns": add "A story linked to several companies carries one set per company."
 - Ground rules, "One call per source and company": replace "A story naming two companies gets one call per company." with A7 "Who", from "A company gets a call" to the end.
@@ -347,6 +348,10 @@ D5. Before the Learner saves a research article (A10)
 - It remains open who searches the web and who fetches the original page and its date, including when the Predictor or Learner needs to verify when a fact became public. Use the timing rules in A10 and B14.
 - Tests: the Learner saves story N and the feed later delivers N, giving one record; an address with no story number, giving two copies; on delivery, a fact the Learner did not list can still start a call; Massive's benzinga_id equals the number in the address, on real data; a page of an outside company's filing is saved as a research article and its fact is saved under that company; a filing we hold is not saved again; an earnings call we already hold is recognised by its call ID and not saved again; on a saved page of an earnings call the cited passage is reopened and the speaker is checked, and an analyst's question is not saved as the company's statement.
 
+D6. Before the Driver Learner runs (F3)
+
+- Evidence cutoff (F3): the Driver Learner sets it when a live review starts. The separate earnings workflow stays as it is: its checker requires a blank live cutoff (scripts/earnings/validate_learning.py).
+
 Not affected by these builds: single-ticker stories keep their link and their return formulas; filings and transcripts are saved, linked and priced as today; prices by date; tagged filing data; old guidance. 144 filings already link to two companies. Searches across all news must follow MENTIONS too (D1). The old Predictor and Learner readers do not see MENTIONS until their rewrite. The watch, call and repeat rules (A4 to A8) apply to feed stories, filings and transcripts, not to a research article (A10).
 
 E. Evidence (measured; record in brackets)
@@ -396,6 +401,17 @@ F2. What a call saves [AGREED 2026-12-09]
 
 - Calls are paper calls (no real money). A new source can start a separate call for the same company while an earlier one is open. What starts a call: A7 and DriverCreation.md, Way 2. Holding, exiting or adding to a position is a separate trading decision.
 - Not final: field names and formats; how much of the input to keep, including a full unchangeable copy found by the call's fingerprint, and proof that a quoted passage was shown (DriverCentralSystem.md, section 6).
+
+F3. What the Predictor and the Learner may see, and by when [AGREED 2026-12-09]
+
+- Predictor: it cannot look anything up itself, in our database or outside. What code gives it is its briefing. May be allowed, not decided (owner, 2026-12-09): on an actual live call (F2), the Predictor itself searches our database and outside sources for more information. It gets a fixed time limit (length not decided). When the time is up, it makes the call with what it has. Never in a replay or on a practice call. What it looks up is kept with the call.
+- When the briefing includes past examples for a Driver, the most relevant ones (changes like the current one) and the latest ones come first. Example: Acme cuts its sales forecast today, so its recent cuts come first and an old raise comes last. How relevance and recency are weighed is TBD.
+- Learner: to get all the context it needs, it may search our database itself and anywhere outside it (owner, 2026-12-09).
+- When a Learner review starts, code sets one evidence cutoff: the actual start time in live use, or the simulated review time in replay. The Learner may use only evidence available by that cutoff. For an article found on today's web during a replay, B14 applies.
+- Code saves the same cutoff with the review and with each daily explanation it produces, beside `created`, which stays the actual save time (DRIVER_RULES.md A2.3).
+- A call may use a review or a daily explanation only if it is in the call's history and its evidence cutoff is at or before the call's input cutoff. For a watch (A4), apply both tests to its explanation at the time the source is checked.
+- A past return or a past call's result may be shown to a call only if its window had ended, and its verified prices were available, by the call's input cutoff.
+- A call may use earlier calls, results, reviews and explanations available in live history by its input cutoff. Live history comes from live runs and replays chosen at launch to build it. Replay and practice calls use their simulated cutoff. A replay may also use its own earlier completed steps. For each explanation, a test replay's latest eligible judgment or withdrawal takes effect only within that replay.
 
 ### VISUALS FOR EXPLAINED_BY → DriverUpdate → Driver design
 
